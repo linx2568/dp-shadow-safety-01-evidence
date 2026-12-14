@@ -1,0 +1,2 @@
+# Keep raw command output byte-identical to what was measured on the dev machine.
+evidence/*.txt -text
