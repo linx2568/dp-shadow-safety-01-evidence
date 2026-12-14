@@ -1,0 +1,923 @@
+   Compiling deep-prediction v0.1.0 (D:\dev\projects\deep-prediction\crates\core)
+warning: unused import: `Rounding`
+    --> crates\core\src\shadow_evidence.rs:1214:33
+     |
+1214 |     use crate::money::{Decimal, Rounding};
+     |                                 ^^^^^^^^
+     |
+     = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `crate::strategy_late::VENUE_SHARE_DP`
+    --> crates\core\src\shadow_evidence.rs:1215:9
+     |
+1215 |     use crate::strategy_late::VENUE_SHARE_DP;
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: variable does not need to be mutable
+    --> crates\core\src\fidelity.rs:1950:13
+     |
+1950 |         let mut times_all = times.clone();
+     |             ----^^^^^^^^^
+     |             |
+     |             help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `kind`
+    --> crates\core\src\fidelity.rs:1991:14
+     |
+1991 |         for (kind, ts) in &mut per_kind {
+     |              ^^^^ help: if this is intentional, prefix it with an underscore: `_kind`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+    --> crates\core\src\fidelity.rs:2962:13
+     |
+2962 |         let mut print_hist =
+     |             ----^^^^^^^^^^
+     |             |
+     |             help: remove this `mut`
+
+warning: variable `pre_init_total` is assigned to, but never used
+    --> crates\core\src\fidelity.rs:2660:13
+     |
+2660 |         let mut pre_init_total = 0usize;
+     |             ^^^^^^^^^^^^^^^^^^
+     |
+     = note: consider using `_pre_init_total` instead
+
+warning: value assigned to `pre_init_total` is never read
+    --> crates\core\src\fidelity.rs:2788:21
+     |
+2788 |                     pre_init_total += 1;
+     |                     ^^^^^^^^^^^^^^^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+     = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+     --> crates\core\src\shadow.rs:12688:13
+      |
+12688 |         let mut warm = dp10a_warm_engine(&path, start_s);
+      |             ----^^^^
+      |             |
+      |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+     --> crates\core\src\shadow.rs:12710:13
+      |
+12710 |         let mut warm = dp10a_warm_engine(&path, start_s);
+      |             ----^^^^
+      |             |
+      |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+     --> crates\core\src\shadow.rs:12728:13
+      |
+12728 |         let mut warm = dp10a_warm_engine(&path, start_s);
+      |             ----^^^^
+      |             |
+      |             help: remove this `mut`
+
+warning: function `archive_book` is never used
+     --> crates\core\src\shadow.rs:13250:8
+      |
+13250 |     fn archive_book(shapes: &[&[(f64, f64)]], idx: usize) -> replay::Book {
+      |        ^^^^^^^^^^^^
+      |
+      = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `deep-prediction` (lib test) generated 11 warnings (run `cargo fix --lib -p deep-prediction --tests` to apply 8 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 32.93s
+     Running unittests src\lib.rs (target\debug\build\deep-prediction/019f879d296a71de\out\deep_prediction-019f879d296a71de.exe)
+
+running 825 tests
+test admission::tests::a_burst_inside_the_persistence_window_is_not_a_block ... ok
+test admission::tests::a_persistent_l1_gap_blocks ... ok
+test admission::tests::a_reason_switch_closes_one_episode_and_opens_another ... ok
+test admission::tests::a_silence_episode_reports_no_gap ... ok
+test admission::tests::a_single_disagreeing_frame_is_not_a_block ... ok
+test admission::tests::a_snapshot_reanchor_resets_the_streak ... ok
+test admission::tests::a_token_that_never_spoke_is_silent_from_the_window_start ... ok
+test admission::tests::an_episode_records_its_start_end_and_reason ... ok
+test admission::tests::blocked_time_is_accumulated_across_episodes ... ok
+test admission::tests::recording_episodes_does_not_change_the_gate ... ok
+test admission::tests::silence_blocks_and_a_frame_clears_it ... ok
+test admission::tests::silence_outside_the_window_is_ignored ... ok
+test admission::tests::the_episode_buffer_is_capped ... ok
+test admission::tests::the_last_applied_frame_is_readable ... ok
+test admission::tests::the_tail_band_is_excluded ... ok
+test admission::tests::two_ticks_never_block ... ok
+test backtest::tests::a_buy_walks_asks_from_the_best_price ... ok
+test backtest::tests::a_market_order_below_the_limit_minimum_still_fills ... ok
+test backtest::tests::a_partial_fill_can_be_settled_on_the_filled_portion ... ok
+test backtest::tests::a_sell_walks_bids_from_the_best_price_down ... ok
+test backtest::tests::a_thin_book_leaves_the_order_partial ... ok
+test backtest::tests::a_winning_share_pays_a_dollar_and_a_losing_share_pays_nothing ... ok
+test backtest::tests::an_empty_side_is_rejected_not_priced_at_zero ... ok
+test backtest::tests::breakeven_matches_the_documented_table ... ok
+test backtest::tests::decimal_from_f64_uses_the_shortest_representation ... ok
+test backtest::tests::label_lists_parse_from_an_encoded_string_or_an_array ... ok
+test backtest::tests::settle_window_falls_through_to_gamma_and_counts_the_miss ... ok
+test backtest::tests::settle_window_reads_the_sidecar_without_touching_the_network ... ok
+test backtest::tests::side_parsing_accepts_both_spellings ... ok
+test backtest::tests::the_fee_is_symmetric_around_half ... ok
+test backtest::tests::the_fee_rate_follows_the_schedule ... ok
+test backtest::tests::the_fee_rate_rejects_an_unknown_category ... ok
+test backtest::tests::the_gamma_fallback_refuses_a_market_without_its_version_field ... ok
+test backtest::tests::the_gamma_fallback_selects_clob_tokens_for_a_v1_market ... ok
+test backtest::tests::the_gamma_fallback_selects_position_ids_for_a_v2_market ... ok
+test backtest::tests::token_labels_falls_through_to_gamma_and_counts_the_miss ... ok
+test backtest::tests::token_labels_reads_the_sidecar_without_touching_the_network ... ok
+test clock::tests::anchor_is_near_wall_clock ... ok
+test clock::tests::global_clock_is_stable ... ok
+test clock::tests::time_never_goes_backwards ... ok
+test collector::tests::a_price_change_frame_keeps_the_envelope_timestamp ... ok
+test collector::tests::a_price_change_keeps_the_venue_hash ... ok
+test collector::tests::a_v1_market_subscribes_to_its_clob_tokens_end_to_end ... ok
+test collector::tests::a_v2_market_subscribes_to_its_position_ids_end_to_end ... ok
+test collector::tests::a_v2_market_without_position_ids_never_reaches_the_subscription ... ok
+test collector::tests::an_absent_envelope_timestamp_stays_none ... ok
+test collector::tests::an_absent_price_change_hash_stays_none ... ok
+test collector::tests::array_frames_and_unknown_kinds_are_handled ... ok
+test collector::tests::best_bid_ask_captured_for_free_from_deltas ... ok
+test collector::tests::book_snapshot_drops_tail_levels ... ok
+test collector::tests::book_snapshots_are_rate_limited_to_the_stride ... ok
+test collector::tests::gap_marks_one_row_per_token ... ok
+test collector::tests::identical_size_for_same_level_is_deduped ... ok
+test collector::tests::malformed_frames_do_not_panic ... ok
+test collector::tests::opposite_side_at_same_price_is_a_different_level ... ok
+test collector::tests::price_change_batch_is_not_dropped ... ok
+test collector::tests::reset_levels_keeps_the_first_post_gap_delta ... ok
+test collector::tests::skipped_snapshot_does_not_swallow_cancel_delta ... ok
+test collector::tests::snapshot_keeps_best_levels_after_sorting ... ok
+test collector::tests::snapshot_supersedes_prior_levels_for_that_token ... ok
+test collector::tests::stride_of_zero_keeps_every_snapshot ... ok
+test collector::tests::subscription_lists_every_token_of_every_window ... ok
+test collector::tests::tail_boundary_is_inclusive ... ok
+test collector::tests::tail_prices_are_dropped ... ok
+test collector::tests::tick_size_change_is_dated_in_the_stream ... ok
+test collector::tests::trade_records_are_kept_and_carry_no_top_of_book ... ok
+test collector::tests::unknown_token_is_ignored_by_the_runner ... ok
+test config::tests::dotenv_parses_quotes_and_comments ... ok
+test config::tests::parse_intervals_dedup_keeps_first ... ok
+test config::tests::parse_intervals_default_when_empty ... ok
+test config::tests::parse_intervals_multiple ... ok
+test config::tests::parse_intervals_rejects_case_mismatch ... ok
+test config::tests::parse_intervals_rejects_unknown ... ok
+test config::tests::parse_intervals_single ... ok
+test config::tests::parse_intervals_trailing_comma ... ok
+test config::tests::parse_intervals_whitespace ... ok
+test config::tests::signature_type_non_numeric_is_an_error ... ok
+test config::tests::signature_type_out_of_range_is_an_error ... ok
+test config::tests::signature_type_parse_accepts_a_valid_integer ... ok
+test config::tests::signature_type_roundtrips ... ok
+test fees::tests::breakeven_matches_the_documented_table ... ok
+test fees::tests::fee_is_time_dependent_not_constant ... ok
+test fees::tests::lowered_rate_improves_breakeven_by_the_stated_margin ... ok
+test fees::tests::parity_gate_both_vectors ... ok
+test fees::tests::printing_an_unknown_category_fails_before_any_table_is_shown ... ok
+test fees::tests::unknown_category_is_an_error_not_a_crypto_fallback ... ok
+test fidelity::tests::a_tick_change_row_is_not_a_gap_marker ... ok
+test fidelity::tests::an_unknown_floor_is_refused_by_name ... ok
+test fidelity::tests::classify_absent_is_blind ... ok
+test fidelity::tests::classify_has_snapshot_is_full ... ok
+test fidelity::tests::classify_no_snapshot_has_price_change_is_degraded ... ok
+test fidelity::tests::classify_only_gap_is_blind ... ok
+test fidelity::tests::fidelity_window_median_max_gap ... ok
+test fidelity::tests::forensic_reconnect_recovery ... ignored
+test fidelity::tests::forensic_session_boundaries ... ignored
+test fidelity::tests::forensic_timeline ... ignored
+test fidelity::tests::one_snapshot_batch_counts_once_however_many_levels ... ok
+test fidelity::tests::phase06b1_l1_frame_semantics ... ignored
+test fidelity::tests::phase06b_stale_full_replay ... ignored
+test fidelity::tests::pre_window_snapshots_do_not_count_as_batches ... ok
+test fidelity::tests::scan_gate_book_fixture ... ok
+test fidelity::tests::t1_counterproof_stale_ladder_reaches_the_signal_gate ... ignored
+test fidelity::tests::t1_degraded_window_lets_the_gate_pass ... ok
+test fidelity::tests::the_fidelity_floor_accepts_everything_no_worse_than_itself ... ok
+test fidelity::tests::the_json_report_keeps_its_published_field_names ... ok
+test gamma::tests::a_misaligned_companion_array_is_dropped_not_shifted ... ok
+test gamma::tests::a_v1_market_trades_its_clob_tokens_even_with_position_ids_present ... ok
+test gamma::tests::a_v2_market_trades_its_position_ids_not_its_clob_tokens ... ok
+test gamma::tests::an_equal_id_pair_is_still_resolved_by_version ... ok
+test gamma::tests::an_unparseable_market_is_refused_not_defaulted ... ok
+test gamma::tests::empty_result_detail_carries_drop_counts ... ok
+test gamma::tests::event_to_window_computes_exact_15m_duration_regardless_of_payload_end_date ... ok
+test gamma::tests::event_to_window_rejects_label_token_mismatch ... ok
+test gamma::tests::event_to_window_rejects_multi_market_events ... ok
+test gamma::tests::event_to_window_uses_slug_epoch_not_start_date ... ok
+test gamma::tests::normalise_series_slug_accepts_both_spellings ... ok
+test gamma::tests::normalise_series_slug_rejects_unknown_interval_and_garbage ... ok
+test gamma::tests::outcome_prices_accepts_both_shapes ... ok
+test gamma::tests::series_slug_rejects_unknown_interval ... ok
+test gamma::tests::slug_epoch_reads_ten_digit_tail ... ok
+test gamma::tests::stale_head_hides_the_live_window_until_the_limit_clears_it ... ok
+test gamma::tests::tick_precision_counts_decimals ... ok
+test gamma::tests::trade_status_is_fail_closed ... ok
+test gamma::tests::url_builder_asks_gamma_for_direction_via_ascending ... ok
+test gate::tests::a_migrated_row_names_its_window ... ok
+test gate::tests::a_root_naming_a_fixture_selects_only_it ... ok
+test gate::tests::an_empty_plan_reports_zero_without_failing ... ok
+test gate::tests::byte_diff_catches_a_wrong_sum_and_a_widened_projection ... ok
+test gate::tests::containment_ignores_groups_without_a_start_statistic ... ok
+test gate::tests::containment_reports_only_dropped_bracketing_groups ... ok
+test gate::tests::format_reports_missing_and_unexpected_separately ... ok
+test gate::tests::manifest_diffs_name_the_field_that_moved ... ok
+test gate::tests::multiset_folds_counts_by_check_and_severity ... ok
+test gate::tests::parity_diff_reports_missing_and_extra_rows ... ok
+test gate::tests::passed_is_false_when_any_diff_exists ... ok
+test gate::tests::plans_do_not_change_the_verdict ... ok
+test gate::tests::schema_diff_compares_name_type_and_nullability ... ok
+test gate::tests::to_json_reports_fixtures_and_failure_count ... ok
+test generation::tests::only_matched_supports_e2_and_only_matched_has_no_degradation ... ok
+test generation::tests::relation_covers_every_combination ... ok
+test generation::tests::source_strings_are_distinct ... ok
+test generation::tests::status_strings_are_the_documented_identifiers ... ok
+test generation::tests::unknown_is_never_known ... ok
+test history_query::tests::a_boundary_hour_is_kept_even_when_its_first_window_precedes_since ... ok
+test history_query::tests::a_card_carries_the_window_reference_prices ... ok
+test history_query::tests::a_card_without_reference_data_still_carries_a_missing_reference ... ok
+test history_query::tests::a_cards_reference_object_has_exactly_the_nine_contract_keys ... ok
+test history_query::tests::a_cursor_admits_only_strictly_older_windows ... ok
+test history_query::tests::a_frame_has_no_clock_and_no_revision ... ok
+test history_query::tests::a_gap_row_does_not_change_l1 ... ok
+test history_query::tests::a_label_document_orders_up_then_down ... ok
+test history_query::tests::a_mid_needs_both_sides ... ok
+test history_query::tests::a_missing_label_document_degrades_to_first_appearance_order ... ok
+test history_query::tests::a_missing_reference_still_names_the_feed_it_asked_for ... ok
+test history_query::tests::a_non_positive_since_is_a_parameter_error ... ok
+test history_query::tests::a_null_best_side_keeps_the_previous_value ... ok
+test history_query::tests::a_page_is_exactly_the_limit_and_the_cursor_is_the_last_card ... ok
+test history_query::tests::a_since_past_every_window_is_an_empty_increment ... ok
+test history_query::tests::a_snapshot_takes_the_extreme_level_not_the_first ... ok
+test history_query::tests::a_trade_touches_last_only ... ok
+test history_query::tests::an_over_cap_limit_is_a_parameter_error ... ok
+test history_query::tests::each_token_folds_independently ... ok
+test history_query::tests::ordering_is_start_descending_with_a_slug_tiebreak ... ok
+test history_query::tests::paging_walks_three_pages_and_stops ... ok
+test history_query::tests::rows_before_the_open_and_at_the_close_produce_no_point ... ok
+test history_query::tests::since_skips_whole_hour_directories ... ok
+test history_query::tests::the_first_sample_in_a_second_wins ... ok
+test history_query::tests::the_source_decides_which_feed_answers ... ok
+test history_query::tests::without_since_every_hour_directory_is_scanned ... ok
+test http::tests::backoff_grows_then_caps ... ok
+test http::tests::bad_proxy_is_rejected_at_construction ... ok
+test http_server::tests::a_declared_content_length_is_recorded ... ok
+test http_server::tests::a_none_asset_set_does_not_pretend_to_have_index ... ok
+test http_server::tests::a_request_line_keeps_the_raw_target_for_query_parsing ... ok
+test http_server::tests::drops_the_query_string ... ok
+test http_server::tests::embedded_assets_infer_the_same_content_types_as_files ... ok
+test http_server::tests::embedded_key_keeps_a_nested_asset_path ... ok
+test http_server::tests::embedded_key_refuses_a_parent_segment ... ok
+test http_server::tests::embedded_lookup_is_exact ... ok
+test http_server::tests::embedded_root_resolves_to_index ... ok
+test http_server::tests::finds_the_head_terminator ... ok
+test http_server::tests::maps_known_extensions_to_content_types ... ok
+test http_server::tests::missing_file_does_not_resolve ... ok
+test http_server::tests::parses_a_plain_request_line ... ok
+test http_server::tests::percent_decoding_leaves_bad_escapes_verbatim ... ok
+test http_server::tests::query_values_are_percent_decoded ... ok
+test http_server::tests::recording_routes_never_collide_with_static_assets ... ok
+test http_server::tests::rejects_a_head_without_a_version ... ok
+test http_server::tests::rejects_extra_tokens_on_the_request_line ... ok
+test http_server::tests::root_request_resolves_to_index ... ok
+test http_server::tests::traversal_outside_the_root_is_refused ... ok
+test label_backfill::tests::a_multi_market_event_is_not_a_window ... ok
+test label_backfill::tests::a_non_binary_label_pair_writes_nothing ... ok
+test label_backfill::tests::a_pending_round_is_counted_and_not_written ... ok
+test label_backfill::tests::a_second_pass_over_a_complete_window_touches_nothing ... ok
+test label_backfill::tests::a_settlement_write_leaves_the_mapping_bytes_alone ... ok
+test label_backfill::tests::a_slug_gamma_does_not_know_is_a_failure_not_a_guess ... ok
+test label_backfill::tests::a_window_recorded_but_absent_from_gamma_counts_as_failed ... ok
+test label_backfill::tests::an_event_for_another_slug_is_refused ... ok
+test label_backfill::tests::outcomes_map_by_label_not_by_position ... ok
+test label_backfill::tests::terminal_prices_name_the_winner ... ok
+test label_backfill::tests::the_report_shape_is_the_cli_contract ... ok
+test label_backfill::tests::the_window_bounds_come_from_the_slug_and_the_payload ... ok
+test labels::tests::a_duplicate_or_unknown_label_writes_nothing ... ok
+test labels::tests::a_published_document_round_trips_verbatim ... ok
+test labels::tests::a_second_publish_neither_rewrites_nor_touches_the_file ... ok
+test labels::tests::a_settlement_leaves_the_mapping_file_alone ... ok
+test labels::tests::a_sidecar_is_not_a_parquet_part ... ok
+test labels::tests::a_slug_without_an_epoch_has_no_path ... ok
+test labels::tests::a_v1_market_labels_its_clob_tokens_even_when_position_ids_exist ... ok
+test labels::tests::a_v2_market_labels_its_position_ids_not_its_clob_tokens ... ok
+test labels::tests::a_window_missing_a_leg_writes_nothing ... ok
+test labels::tests::label_path_takes_its_date_from_the_slug_epoch ... ok
+test labels::tests::the_settlement_shape_matches_the_live_frame ... ok
+test labels::tests::the_sidecar_id_joins_the_recorded_book_row_for_both_versions ... ok
+test labels::tests::write_root_is_opt_in_and_has_no_default ... ok
+test lineage::tests::a_descriptor_is_rejected_when_a_field_is_blank ... ok
+test lineage::tests::a_lineage_record_round_trips_through_the_sidecar ... ok
+test lineage::tests::a_v1_part_is_unattributed_and_is_not_promoted_to_rtds ... ok
+test lineage::tests::an_empty_cell_is_the_same_evidence_gap_as_a_missing_column ... ok
+test lineage::tests::an_invalid_descriptor_stops_the_record_before_it_is_written ... ok
+test lineage::tests::an_unknown_value_is_reported_not_rounded_to_a_known_class ... ok
+test lineage::tests::an_unverified_provider_may_not_claim_to_be_verified ... ok
+test lineage::tests::no_rows_is_no_evidence_not_one_clean_source ... ok
+test lineage::tests::one_window_may_not_merge_two_instruments ... ok
+test lineage::tests::polybolt_is_its_own_class_and_keeps_its_topic_spelling ... ok
+test lineage::tests::precision_and_schema_bounds_are_enforced ... ok
+test live::feed::tests::a_fresh_connection_with_frames_is_live ... ok
+test live::feed::tests::a_quiet_feed_goes_stale_before_it_is_down ... ok
+test live::feed::tests::a_round_leaves_the_active_section_the_tick_it_ends ... ok
+test live::feed::tests::each_connection_state_maps_to_one_wire_name ... ok
+test live::feed::tests::slots_follow_card_order_up_then_down ... ok
+test live::frame::tests::a_cards_reference_object_has_exactly_the_history_keys ... ok
+test live::frame::tests::absent_quotes_are_null_and_a_one_sided_book_leaves_mid_null ... ok
+test live::frame::tests::active_is_a_strict_less_than_on_the_frame_clock ... ok
+test live::frame::tests::an_absent_price_is_null_and_never_zero ... ok
+test live::frame::tests::cards_break_a_start_tie_by_slug_descending ... ok
+test live::frame::tests::connection_reaches_the_frame_through_its_wire_name ... ok
+test live::frame::tests::every_frame_names_its_type_and_protocol ... ok
+test live::frame::tests::fixture_lines_carry_the_contract ... ok
+test live::frame::tests::fixtures_are_byte_for_byte_the_builders ... ok
+test live::frame::tests::regenerate_live_fixtures ... ignored, rewrites fixtures/live/*.ndjson; run with --ignored after an intentional contract change
+test live::frame::tests::series_frame_carries_slug_keyed_offset_mid_pairs ... ok
+test live::frame::tests::series_points_are_per_side_counts_not_point_lists ... ok
+test live::frame::tests::settlement_takes_its_three_shapes ... ok
+test live::frame::tests::the_reference_frame_carries_the_contract ... ok
+test live::history::tests::a_malformed_event_is_skipped_not_guessed ... ok
+test live::history::tests::a_resolved_event_yields_the_winning_label ... ok
+test live::history::tests::an_unresolved_event_stays_pending ... ok
+test live::history::tests::closed_url_names_the_canonical_series_slug ... ok
+test live::history::tests::merge_rounds_puts_live_windows_first_and_dedupes_by_slug ... ok
+test live::quote::tests::a_seeded_slot_survives_a_rebuild ... ok
+test live::quote::tests::book_snapshot_ignores_level_order ... ok
+test live::quote::tests::book_snapshot_takes_the_extreme_price_not_the_first ... ok
+test live::quote::tests::price_change_sets_best_bid_and_ask ... ok
+test live::quote::tests::tail_prices_are_kept_for_display ... ok
+test live::quote::tests::trade_updates_last_only ... ok
+test live::quote::tests::unknown_tokens_are_ignored_and_repeats_do_not_touch ... ok
+test live::reference::tests::a_closed_window_reads_its_current_price_at_its_close ... ok
+test live::reference::tests::a_fresh_window_reports_the_exact_signed_difference ... ok
+test live::reference::tests::a_late_target_is_stale_and_suppresses_the_difference ... ok
+test live::reference::tests::a_snapshot_frame_contributes_its_ticks ... ok
+test live::reference::tests::a_window_with_no_ticks_is_missing_on_both_sides ... ok
+test live::reference::tests::an_empty_card_list_publishes_an_empty_card_list ... ok
+test live::reference::tests::the_buffer_is_capped_by_count ... ok
+test live::reference::tests::the_buffer_is_trimmed_by_age ... ok
+test live::reference::tests::the_card_source_is_honoured_and_the_other_feed_is_still_reported ... ok
+test live::reference::tests::the_header_reports_both_feeds_whatever_the_cards_use ... ok
+test live::reference::tests::the_trim_keeps_a_fresh_tick_that_arrived_behind_an_expired_one ... ok
+test live::reference::tests::ticks_of_another_symbol_are_dropped ... ok
+test live::series::tests::first_sample_in_a_bucket_wins ... ok
+test live::series::tests::negative_offsets_use_euclidean_division_without_panicking ... ok
+test live::series::tests::non_finite_mids_are_dropped ... ok
+test live::series::tests::points_after_the_close_are_dropped ... ok
+test live::series::tests::points_before_the_open_are_dropped ... ok
+test live::series::tests::rev_advances_only_when_a_point_is_appended ... ok
+test live::subscribe::tests::a_just_closed_window_stays_while_settlement_is_pending ... ok
+test live::subscribe::tests::diff_distinguishes_growth_from_reshuffle ... ok
+test live::subscribe::tests::live_and_next_windows_are_both_kept ... ok
+test live::subscribe::tests::the_cap_truncates_instead_of_panicking ... ok
+test live::subscribe::tests::tokens_are_deduplicated_and_ordered ... ok
+test money::tests::division_is_rounded_not_truncated ... ok
+test money::tests::fee_at_five_percent_matches_second_vector ... ok
+test money::tests::floor_does_not_round_up ... ok
+test money::tests::inexact_rescale_is_rejected_not_papered_over ... ok
+test money::tests::parse_and_display_roundtrip ... ok
+test money::tests::verify_fill_fee_matches_chain_exactly ... ok
+test recorder::tests::a_closed_window_is_dropped_after_the_grace_tail ... ok
+test recorder::tests::a_failed_publish_does_not_drop_the_window ... ok
+test recorder::tests::a_new_window_is_published_exactly_once ... ok
+test recorder::tests::empty_session_warnings_fire_at_the_threshold_then_periodically ... ok
+test recorder::tests::no_labels_root_publishes_nothing ... ok
+test recorder::tests::short_reason_keeps_one_truncated_line ... ok
+test recorder::tests::the_first_window_object_for_an_event_wins ... ok
+test recording_api::tests::a_missing_root_is_named_not_silently_empty ... ok
+test recording_api::tests::a_panorama_scan_reads_the_recording_and_reports_storage ... ok
+test recording_api::tests::a_panorama_scan_refuses_a_missing_root_instead_of_an_empty_report ... ok
+test recording_api::tests::a_partition_tree_without_parts_is_no_rows ... ok
+test recording_api::tests::a_real_recording_reports_its_parts_and_hours ... ok
+test recording_api::tests::an_empty_directory_is_distinct_from_a_missing_one ... ok
+test recording_api::tests::capabilities_and_status_never_invent_a_development_path ... ok
+test recording_api::tests::capabilities_track_the_recording_state ... ok
+test recording_api::tests::panorama_validates_the_interval ... ok
+test recording_api::tests::window_labels_reports_absent_sidecars_as_null ... ok
+test recording_api::tests::window_labels_validates_the_grid_alignment ... ok
+test refdata::tests::milliseconds_are_not_multiplied_twice ... ok
+test refdata::tests::omitting_the_source_is_not_a_valid_invocation ... ok
+test refdata::tests::snapshot_frame_yields_every_point ... ok
+test refdata::tests::spot_frame_decodes_exact_value_and_seconds_to_ms ... ok
+test refdata::tests::subscribe_frame_shape_matches_the_documented_protocol ... ok
+test refdata::tests::the_ref_unit_defers_the_source_to_the_deployment_config ... ok
+test refdata::tests::twap_frame_carries_its_window ... ok
+test refdata::tests::unknown_topics_and_garbage_are_ignored ... ok
+test reference::tests::a_snapshot_names_the_feed_its_prices_came_from ... ok
+test reference::tests::an_unattributed_part_is_not_promoted_to_the_venue_feed ... ok
+test reference::tests::causal_latest_tick_rejects_future_recv_ms_and_stale ... ok
+test reference::tests::causal_rolling_sigma_1s_requires_at_least_3_windows_and_computes_rms ... ok
+test reference::tests::current_staleness_boundary_is_exactly_thirty_seconds ... ok
+test reference::tests::fallback_target_is_the_latest_tick_before_the_window_start ... ok
+test reference::tests::future_window_returns_missing ... ok
+test reference::tests::hard_fallback_limit_sixty_seconds_returns_missing ... ok
+test reference::tests::json_projection_keeps_the_difference_exact_and_absences_null ... ok
+test reference::tests::live_current_price_is_read_at_the_given_instant ... ok
+test reference::tests::no_tick_inside_the_search_radius_is_missing ... ok
+test reference::tests::one_source_never_answers_for_another ... ok
+test reference::tests::pre_window_fallback_outside_tolerance_is_stale ... ok
+test reference::tests::primary_target_is_the_earliest_tick_at_or_after_the_window_start ... ok
+test reference::tests::provenance_filter_separates_the_two_feeds_in_one_directory ... ok
+test reference::tests::reader_assigns_a_tick_to_the_windows_it_can_serve ... ok
+test reference::tests::reader_does_not_let_a_later_window_leak_into_an_earlier_one ... ok
+test reference::tests::reader_ignores_the_other_feed ... ok
+test reference::tests::reader_on_an_empty_root_reports_missing_for_every_window ... ok
+test reference::tests::reader_reads_only_the_hours_the_window_needs ... ok
+test reference::tests::reader_returns_an_entry_for_every_requested_window ... ok
+test reference::tests::reader_takes_the_current_price_at_the_windows_own_close ... ok
+test reference::tests::ref_cache_does_not_mix_feeds_across_provenance ... ok
+test reference::tests::ref_cache_matches_snapshot_at_and_caches_hour ... ok
+test reference::tests::reference_difference_is_exact_and_signed ... ok
+test reference::tests::snapshot_of_ignores_the_other_feeds_ticks_even_when_they_are_passed_in ... ok
+test reference::tests::target_tolerance_boundary_is_exactly_ten_seconds ... ok
+test reference::tests::topic_matching_accepts_both_spellings_and_only_its_own_feed ... ok
+test replay::tests::a_data_gap_drops_the_snapshot_anchor ... ok
+test replay::tests::a_missing_window_reads_as_empty_events_not_an_error ... ok
+test replay::tests::a_pre_window_snapshot_cannot_anchor_an_in_window_decision ... ok
+test replay::tests::a_same_millisecond_delta_after_the_batch_is_applied_but_before_it_is_not ... ok
+test replay::tests::a_snapshot_after_a_gap_rebuilds_the_anchor ... ok
+test replay::tests::a_snapshot_batch_is_anchored_at_its_first_row ... ok
+test replay::tests::a_tick_size_change_row_is_not_a_data_gap ... ok
+test replay::tests::available_windows_and_all_windows_agree ... ok
+test replay::tests::best_prices_come_from_the_right_ends ... ok
+test replay::tests::book_at_anchors_on_the_snapshot_and_applies_forward_deltas ... ok
+test replay::tests::book_at_without_a_snapshot_is_delta_only ... ok
+test replay::tests::crossed_is_detected ... ok
+test replay::tests::deltas_before_a_gap_are_discarded_with_the_anchor ... ok
+test replay::tests::events_come_back_in_recv_order_and_carry_gaps ... ok
+test replay::tests::fidelity_at_drops_the_venue_sentinel_prices ... ok
+test replay::tests::fidelity_at_is_blind_without_a_snapshot_or_a_delta ... ok
+test replay::tests::fidelity_at_is_degraded_on_venue_l1_after_a_gap ... ok
+test replay::tests::fidelity_at_is_full_while_an_anchor_survives ... ok
+test replay::tests::fidelity_at_looks_at_the_instant_not_the_window ... ok
+test replay::tests::price_keys_round_trip_and_order ... ok
+test replay::tests::token_filter_excludes_the_other_side ... ok
+test replay::tests::tokens_in_preserves_first_appearance_order ... ok
+test replay::tests::window_bounds_reads_the_venue_end ... ok
+test replay::tests::zero_size_deletes_a_level ... ok
+test replay_query::tests::a_labelled_window_produces_a_decision ... ok
+test replay_query::tests::a_sub_second_or_negative_start_is_rejected ... ok
+test replay_query::tests::a_window_without_in_window_rows_is_blind ... ok
+test replay_query::tests::an_absent_window_is_reported_not_failed ... ok
+test replay_query::tests::cumulative_arrays_accumulate_shares_and_usdc ... ok
+test replay_query::tests::gaps_ms_excludes_a_tick_size_change_row ... ok
+test replay_query::tests::params_for_another_partition_are_rejected ... ok
+test replay_query::tests::replay_frame_evaluates_reference_at_scrub_instant ... ok
+test replay_query::tests::the_frame_carries_the_documented_keys ... ok
+test replay_query::tests::the_from_variants_agree_with_the_whole_reads ... ok
+test replay_query::tests::without_sidecars_the_legs_are_unlabelled_and_in_first_appearance_order ... ok
+test settlement::tests::a_half_priced_market_is_not_resolved ... ok
+test settlement::tests::a_missing_oracle_timestamp_is_unknown_not_zero ... ok
+test settlement::tests::a_price_of_one_also_resolves ... ok
+test settlement::tests::iso_parsing_accepts_z_suffix_and_offsets ... ok
+test settlement::tests::parse_official_reads_event_metadata_and_winning_side ... ok
+test settlement::tests::parse_official_reads_event_metadata_from_the_market_as_a_fallback ... ok
+test settlement::tests::parse_official_returns_none_for_an_empty_event_list ... ok
+test settlement::tests::record_flattens_prices_into_prefixed_keys ... ok
+test settlement::tests::resolution_inside_a_grace_window_is_reported ... ok
+test settlement::tests::sweep_url_asks_for_closed_events_of_the_canonical_series ... ok
+test settlement::tests::uma_status_resolves_without_reading_prices ... ok
+test shadow::tests::a_book_frame_without_an_l1_is_not_a_best_ask_mismatch ... ok
+test shadow::tests::a_duplicate_gamma_settlement_does_not_double_settle ... ok
+test shadow::tests::a_frame_that_named_a_token_but_decoded_to_nothing_counts_as_a_decode_fail ... ok
+test shadow::tests::a_fresh_connection_gets_its_own_minute_before_it_can_fire ... ok
+test shadow::tests::a_full_book_without_provenance_stays_unknown ... ok
+test shadow::tests::a_gap_clears_the_book_generation ... ok
+test shadow::tests::a_late_frame_from_the_previous_generation_is_discarded ... ok
+test shadow::tests::a_late_older_generation_delta_is_superseded ... ok
+test shadow::tests::a_newer_generation_delta_waits_for_a_fresh_snapshot ... ok
+test shadow::tests::a_persistent_silence_cannot_loop_the_rebuild ... ok
+test shadow::tests::a_ping_answer_proves_the_socket_but_not_the_subscription ... ok
+test shadow::tests::a_ping_only_socket_does_not_hold_the_watchdog_off ... ok
+test shadow::tests::a_pre_window_snapshot_does_not_set_provenance ... ok
+test shadow::tests::a_price_change_never_counts_as_a_repeated_snapshot ... ok
+test shadow::tests::a_rebuild_is_confirmed_only_by_a_target_frame_on_the_new_generation ... ok
+test shadow::tests::a_reconnect_hides_the_previous_connections_evidence ... ok
+test shadow::tests::a_rejected_stale_delta_does_not_alter_the_ladder ... ok
+test shadow::tests::a_repeated_snapshot_is_counted_apart_from_a_fresh_one ... ok
+test shadow::tests::a_repeated_snapshot_keeps_the_match ... ok
+test shadow::tests::a_repeating_silence_backs_the_threshold_off ... ok
+test shadow::tests::a_replaced_generation_cannot_confirm_its_own_rebuild ... ok
+test shadow::tests::a_rolling_window_reports_one_add_and_one_remove_per_leg ... ok
+test shadow::tests::a_silent_leg_suppresses_the_signal ... ok
+test shadow::tests::a_snapshot_in_the_same_millisecond_clears_pollution ... ok
+test shadow::tests::a_stale_delta_after_rotation_is_graded_superseded ... ok
+test shadow::tests::a_stale_snapshot_after_rotation_cannot_rebuild_the_old_book ... ok
+test shadow::tests::a_stall_is_counted_once_per_episode_not_once_per_frame ... ok
+test shadow::tests::a_starving_socket_is_left_to_the_idle_timeout ... ok
+test shadow::tests::a_streaming_token_holds_the_watchdog_off ... ok
+test shadow::tests::an_oversized_summary_is_trimmed_but_keeps_its_counters ... ok
+test shadow::tests::an_unconfirmed_recovery_is_superseded_not_lost ... ok
+test shadow::tests::an_upcoming_window_cannot_stand_in_for_the_open_one ... ok
+test shadow::tests::apply_us_percentiles_report_the_tail ... ok
+test shadow::tests::apply_with_generation_matches_apply_for_the_same_events ... ok
+test shadow::tests::clone_preserves_provenance ... ok
+test shadow::tests::default_tracker_reports_unknown_and_never_matched ... ok
+test shadow::tests::degraded_provenance_stays_degraded_until_a_fresh_snapshot ... ok
+test shadow::tests::deltas_without_a_snapshot_cannot_create_provenance ... ok
+test shadow::tests::diag_record_apply_does_not_mutate_engine_state ... ok
+test shadow::tests::different_assets_hold_independent_generations ... ok
+test shadow::tests::dp08hb_a_busy_socket_is_never_pinged ... ok
+test shadow::tests::dp08hb_a_disabled_channel_writes_nothing ... ok
+test shadow::tests::dp08hb_a_heartbeat_on_a_closed_socket_takes_the_disconnect_path ... ok
+test shadow::tests::dp08hb_a_non_target_frame_is_socket_activity_only ... ok
+test shadow::tests::dp08hb_a_pong_is_socket_activity_only ... ok
+test shadow::tests::dp08hb_a_silent_socket_is_pinged_once_at_the_idle_threshold ... ok
+test shadow::tests::dp08hb_heartbeats_are_capped_at_one_per_period ... ok
+test shadow::tests::dp08hb_no_heartbeat_without_a_live_socket ... ok
+test shadow::tests::dp08hb_the_idle_gate_is_exact ... ok
+test shadow::tests::dp08hb_the_market_feed_pings_with_a_bare_text_frame ... ok
+test shadow::tests::dp08hb_the_mode_mapping_distinguishes_the_bare_frame_from_json ... ok
+test shadow::tests::dp08r_recovery_log_supersede_chain_is_bounded_and_counted ... ok
+test shadow::tests::dp08r_rotation_boundary_uses_the_exact_production_constants ... ok
+test shadow::tests::dp08r_rotation_recovery_is_marked_voluntary_and_confirms_on_new_generation ... ok
+test shadow::tests::dp08r_rotation_supersedes_a_pending_watchdog_attempt ... ok
+test shadow::tests::dp08r_watchdog_backoff_climbs_60_120_240_then_holds ... ok
+test shadow::tests::dp08r_watchdog_ceiling_stays_below_the_rotation_threshold ... ok
+test shadow::tests::dp08r_watchdog_fires_only_at_the_strike_implied_silence ... ok
+test shadow::tests::dp08s_a_connection_without_a_market_frame_cannot_confirm_recovery ... ok
+test shadow::tests::dp08s_a_late_frame_from_a_retired_generation_is_discarded ... ok
+test shadow::tests::dp08s_no_rotation_before_the_session_age_is_reached ... ok
+test shadow::tests::dp08s_no_rotation_outside_the_window_position ... ok
+test shadow::tests::dp08s_rotation_runs_the_whole_ladder_against_a_mock_venue ... ok
+test shadow::tests::dp09_a_book_from_another_window_is_refused ... ok
+test shadow::tests::dp09_a_disconnected_socket_is_refused ... ok
+test shadow::tests::dp09_a_down_leg_without_a_book_is_refused ... ok
+test shadow::tests::dp09_a_new_window_cannot_trade_the_previous_windows_book ... ok
+test shadow::tests::dp09_a_pending_recovery_is_refused ... ok
+test shadow::tests::dp09_a_pong_only_generation_cannot_open_the_gate ... ok
+test shadow::tests::dp09_a_stale_leg_is_refused ... ok
+test shadow::tests::dp09_a_trusted_window_admits_the_signal ... ok
+test shadow::tests::dp09_an_up_leg_without_a_book_is_refused ... ok
+test shadow::tests::dp09_gate_closure_does_not_suppress_an_admitted_track ... ok
+test shadow::tests::dp09_the_gate_reopens_after_a_confirmed_recovery ... ok
+test shadow::tests::dp09_unknown_discovery_is_refused ... ok
+test shadow::tests::dp10_a_discovery_blip_keeps_the_sink_empty ... ok
+test shadow::tests::dp10_a_rotation_in_flight_keeps_the_sink_empty ... ok
+test shadow::tests::dp10_either_leg_failing_keeps_the_sink_empty ... ok
+test shadow::tests::dp10_repeated_frames_cannot_duplicate_the_decision ... ok
+test shadow::tests::dp10_the_settled_decision_is_recorded_once ... ok
+test shadow::tests::dp10_the_signal_reaches_the_sink_exactly_once ... ok
+test shadow::tests::dp10a_a_corrupt_state_file_is_ignored_and_the_engine_stays_cold ... ok
+test shadow::tests::dp10a_a_forward_schema_is_not_restored ... ok
+test shadow::tests::dp10a_a_partial_state_restores_history_but_is_not_warm ... ok
+test shadow::tests::dp10a_a_valid_state_file_warms_a_fresh_engine ... ok
+test shadow::tests::dp10a_state_older_than_the_ttl_is_dropped ... ok
+test shadow::tests::draining_episodes_leaves_the_gate_untouched ... ok
+test shadow::tests::dual_delay_tracks_split_fill_at_250ms_and_no_match_at_1000ms ... ok
+test shadow::tests::each_summary_covers_one_window_and_keeps_last_observed_state ... ok
+test shadow::tests::each_target_token_keeps_its_own_activity ... ok
+test shadow::tests::events_with_no_active_window_are_counted_not_lost ... ok
+test shadow::tests::evidence_02a_absent_evidence_is_omitted_from_json ... ok
+test shadow::tests::evidence_02a_complete_and_truncated_books_grade_differently ... ok
+test shadow::tests::evidence_02a_evidence_is_not_a_second_book_read ... ok
+test shadow::tests::evidence_02a_evidence_never_changes_fill_or_pnl ... ok
+test shadow::tests::evidence_02a_missing_clock_epoch_degrades ... ok
+test shadow::tests::evidence_02a_negative_sampling_overshoot_degrades ... ok
+test shadow::tests::evidence_02a_non_fill_keeps_the_levels_it_saw ... ok
+test shadow::tests::evidence_02a_old_track_json_still_parses ... ok
+test shadow::tests::evidence_02a_walk_and_fill_come_from_the_same_call ... ok
+test shadow::tests::evidence_02a_walk_levels_are_capped_and_flagged ... ok
+test shadow::tests::evidence_02a_walk_stores_raw_not_clamped_notional ... ok
+test shadow::tests::evidence_02b_a_batch_generation_reaches_the_evidence_record ... ok
+test shadow::tests::evidence_02b_a_rotation_never_relabels_the_old_book ... ok
+test shadow::tests::evidence_02b_a_superseded_delta_cannot_reach_e2 ... ok
+test shadow::tests::evidence_02b_an_unattributed_tracker_reports_unknown ... ok
+test shadow::tests::evidence_02b_end_to_end_execute_due_tracks_carries_the_generation ... ok
+test shadow::tests::evidence_02b_end_to_end_generation_changes_only_the_evidence ... ok
+test shadow::tests::evidence_02b_end_to_end_unattributed_book_is_e1_not_e2 ... ok
+test shadow::tests::evidence_02b_generation_never_changes_the_simulated_fill ... ok
+test shadow::tests::evidence_02b_the_plain_entry_point_leaves_generation_unknown ... ok
+test shadow::tests::evidence_02b_the_two_legs_keep_independent_generations ... ok
+test shadow::tests::evidence_safety_end_to_end_active_generation_mismatch_is_e1 ... ok
+test shadow::tests::evidence_safety_end_to_end_active_generation_missing_is_e1 ... ok
+test shadow::tests::evidence_safety_end_to_end_rotation_blocks_the_stale_book_and_recovers ... ok
+test shadow::tests::evidence_safety_end_to_end_sticky_superseded_until_a_fresh_snapshot ... ok
+test shadow::tests::gamma_give_up_marks_the_window_unavailable_not_twap ... ok
+test shadow::tests::gamma_mode_ignores_local_twap_and_waits_for_the_venue ... ok
+test shadow::tests::gamma_outcome_prices_settle_with_their_own_source_label ... ok
+test shadow::tests::gamma_unresolved_window_is_reported_unsettled_not_twap_settled ... ok
+test shadow::tests::generation_1_snapshot_and_deltas_match ... ok
+test shadow::tests::high_freq_advance_time_with_full_tick_buffers_is_fast ... ok
+test shadow::tests::known_empty_ages_into_unknown_only_after_the_stale_bound ... ok
+test shadow::tests::ladder_digest_is_stable_and_changes_with_a_level ... ok
+test shadow::tests::late_old_generation_delta_is_rejected_by_the_engine ... ok
+test shadow::tests::legacy_trade_record_without_audit_fields_still_parses ... ok
+test shadow::tests::official_by_slug_is_strictly_bounded ... ok
+test shadow::tests::on_book_events_matches_incremental_tracker_on_unsorted_depth_and_deltas ... ok
+test shadow::tests::one_blocked_leg_suppresses_the_signal_for_the_pair ... ok
+test shadow::tests::pong_only_with_stale_discovery_is_unknown_not_healthy ... ok
+test shadow::tests::pre_snapshot_delta_on_new_generation_is_rejected ... ok
+test shadow::tests::r1_all_terminal_states_present_with_reasons ... ok
+test shadow::tests::r1_old_new_fill_parity_on_archive_shapes ... ok
+test shadow::tests::r1_old_new_pnl_parity ... ok
+test shadow::tests::r2r1_comparison_dump_is_deterministic ... ok
+test shadow::tests::r2r1_production_evidence_degrades_on_inconsistent_book_time ... ok
+test shadow::tests::r2r1_production_evidence_is_e2_when_every_stamp_is_ordered ... ok
+test shadow::tests::raw_frame_identity_covers_array_and_price_change_frames ... ok
+test shadow::tests::raw_frame_identity_reads_venue_timestamp_hash_and_assets ... ok
+test shadow::tests::rotation_avoids_the_window_boundary ... ok
+test shadow::tests::rotation_invalidates_both_legs_old_books_immediately ... ok
+test shadow::tests::rotation_invalidates_only_the_legs_that_are_stale ... ok
+test shadow::tests::rotation_notice_keeps_a_newer_baseline ... ok
+test shadow::tests::shadow_matches_strategy_late_twap_fair_parity ... ok
+test shadow::tests::stale_discovery_does_not_disarm_the_watchdog_on_a_known_open_market ... ok
+test shadow::tests::stale_snapshot_is_rejected_by_the_engine ... ok
+test shadow::tests::state_persistence_atomic_status_and_virtual_breaker ... ok
+test shadow::tests::the_alive_health_separates_the_subscription_from_the_socket ... ok
+test shadow::tests::the_cold_start_06h_measured_stays_under_the_threshold ... ok
+test shadow::tests::the_diagnostics_summary_is_json_serializable ... ok
+test shadow::tests::the_engine_keeps_known_empty_apart_from_unknown ... ok
+test shadow::tests::the_probe_counts_the_socket_and_each_token_separately ... ok
+test shadow::tests::the_rx_verdict_separates_venue_silence_from_a_pipeline_loss ... ok
+test shadow::tests::the_same_asset_keeps_the_generation_that_built_its_book ... ok
+test shadow::tests::the_socket_totals_are_readable_without_a_token ... ok
+test shadow::tests::the_subscription_path_labels_are_distinct ... ok
+test shadow::tests::the_subscription_view_keeps_overall_and_per_token_apart ... ok
+test shadow::tests::the_three_ages_are_measured_separately ... ok
+test shadow::tests::the_token_digest_identifies_the_set_not_the_order ... ok
+test shadow::tests::the_token_digest_separates_boundaries ... ok
+test shadow::tests::the_token_prefix_shows_head_and_tail ... ok
+test shadow::tests::the_watchdog_counts_silence_from_the_latest_floor ... ok
+test shadow_evidence::tests::a10_extreme_timestamps_cannot_panic_or_pass ... ok
+test shadow_evidence::tests::a11_sample_dump_is_the_real_build_output ... ok
+test shadow_evidence::tests::a12_sample_time_order_is_consistent ... ok
+test shadow_evidence::tests::a1_fixed_clock_sample_is_e2_and_ordered ... ok
+test shadow_evidence::tests::a2_future_anchor_is_rejected ... ok
+test shadow_evidence::tests::a3_anchor_bound_is_inclusive ... ok
+test shadow_evidence::tests::a4_anchor_bound_applies_only_to_the_anchored_domain ... ok
+test shadow_evidence::tests::a5_book_snapshot_after_sample_is_rejected ... ok
+test shadow_evidence::tests::a6_book_received_after_sample_is_rejected ... ok
+test shadow_evidence::tests::a7_book_before_clock_anchor_is_rejected ... ok
+test shadow_evidence::tests::a8_missing_book_received_ms_caps_at_e1 ... ok
+test shadow_evidence::tests::a9_old_but_ordered_book_stays_e2 ... ok
+test shadow_evidence::tests::a_captured_generation_is_recorded_and_reaches_e2 ... ok
+test shadow_evidence::tests::a_not_supplied_generation_source_cannot_be_e2 ... ok
+test shadow_evidence::tests::b10_sample_generation_is_consistent ... ok
+test shadow_evidence::tests::b1_a_complete_book_without_provenance_is_e1 ... ok
+test shadow_evidence::tests::b2_an_active_generation_that_differs_from_the_book_is_e1 ... ok
+test shadow_evidence::tests::b2b_a_missing_active_generation_forces_e1 ... ok
+test shadow_evidence::tests::b3_a_generation_id_that_disagrees_with_the_book_is_e1 ... ok
+test shadow_evidence::tests::b4_every_non_matched_status_is_e1 ... ok
+test shadow_evidence::tests::b5_an_unknown_status_string_is_never_promoted_to_matched ... ok
+test shadow_evidence::tests::b6_generation_never_upgrades_to_e3 ... ok
+test shadow_evidence::tests::b7_generation_survives_serialisation_round_trip ... ok
+test shadow_evidence::tests::b8_a_stage_1_record_parses_and_stays_e1 ... ok
+test shadow_evidence::tests::b9_sample_dump_is_the_real_build_output ... ok
+test shadow_evidence::tests::clock_epoch_missing_is_flagged ... ok
+test shadow_evidence::tests::complete_evidence_is_e2 ... ok
+test shadow_evidence::tests::every_generation_condition_is_individually_required_for_e2 ... ok
+test shadow_evidence::tests::f1_due_matches_eval_plus_delay_for_250_and_1000 ... ok
+test shadow_evidence::tests::f2_due_mismatch_is_rejected_for_both_tracks ... ok
+test shadow_evidence::tests::f3_due_before_eval_is_rejected ... ok
+test shadow_evidence::tests::f4_due_overflow_is_rejected_without_panicking ... ok
+test shadow_evidence::tests::f5_walked_less_than_capacity_is_rejected ... ok
+test shadow_evidence::tests::f6_walked_equal_to_capacity_passes ... ok
+test shadow_evidence::tests::f7_walked_more_than_capacity_is_rejected ... ok
+test shadow_evidence::tests::f8_multi_level_accumulation_and_crossing_reach_stake ... ok
+test shadow_evidence::tests::f9_crossing_level_must_reach_the_stake ... ok
+test shadow_evidence::tests::level_ordering_is_stable_for_serialisation ... ok
+test shadow_evidence::tests::missing_snapshot_anchor_degrades ... ok
+test shadow_evidence::tests::multi_level_walk_derives_crossing_price ... ok
+test shadow_evidence::tests::negative_overshoot_is_preserved_and_degrades ... ok
+test shadow_evidence::tests::non_fill_without_entry_is_e0 ... ok
+test shadow_evidence::tests::r1_all_four_terminal_states_keep_their_reason ... ok
+test shadow_evidence::tests::r1_anomaly_none_without_epoch_cannot_bypass_the_gate ... ok
+test shadow_evidence::tests::r1_e2_does_not_claim_a_real_fill ... ok
+test shadow_evidence::tests::r1_gross_shares_are_independently_recomputable ... ok
+test shadow_evidence::tests::r1_level_capacity_is_not_the_model_notional ... ok
+test shadow_evidence::tests::r1_missing_clock_anchor_cannot_reach_e2 ... ok
+test shadow_evidence::tests::r1_missing_clock_epoch_cannot_reach_e2 ... ok
+test shadow_evidence::tests::r1_per_level_consumption_is_marked_not_modeled ... ok
+test shadow_evidence::tests::r1_walked_capacity_is_recomputed_from_levels ... ok
+test shadow_evidence::tests::r2_aggregate_walked_capacity_mismatch_blocks_e2 ... ok
+test shadow_evidence::tests::r2_book_full_fidelity_disagreement_blocks_e2 ... ok
+test shadow_evidence::tests::r2_clean_record_still_reaches_e2 ... ok
+test shadow_evidence::tests::r2_injected_clock_domain_cannot_reach_e2 ... ok
+test shadow_evidence::tests::r2_model_notional_mismatch_blocks_e2 ... ok
+test shadow_evidence::tests::r2_non_positive_price_or_shares_block_e2 ... ok
+test shadow_evidence::tests::r2_overshoot_mismatch_with_null_anomaly_is_rejected ... ok
+test shadow_evidence::tests::r2_overshoot_overflow_cannot_reach_e2 ... ok
+test shadow_evidence::tests::r2_sample_after_window_with_null_anomaly_is_rejected ... ok
+test shadow_evidence::tests::r2_sample_before_signal_with_null_anomaly_is_rejected ... ok
+test shadow_evidence::tests::r2_single_level_capacity_error_blocks_e2 ... ok
+test shadow_evidence::tests::r2_unsorted_ask_levels_block_e2 ... ok
+test shadow_evidence::tests::the_historical_step_1_status_cannot_reach_e2 ... ok
+test shadow_evidence::tests::truncated_walk_caps_at_e1 ... ok
+test shadow_evidence::tests::walk_that_does_not_reproduce_entry_degrades ... ok
+test shutdown::tests::a_deadline_exists_only_when_seconds_is_non_zero ... ok
+test shutdown::tests::a_signal_or_an_elapsed_deadline_is_the_same_stop ... ok
+test storage::tests::a_book_run_and_a_ref_run_are_distinguishable_by_ledger_name ... ok
+test storage::tests::a_failed_partition_stays_buffered_while_the_others_land ... ok
+test storage::tests::a_pruned_read_costs_less_than_the_whole_interval ... ok
+test storage::tests::a_v1_ref_part_merges_with_a_v2_part ... ok
+test storage::tests::a_window_with_no_candidate_group_reads_as_empty ... ok
+test storage::tests::an_empty_writer_refuses_to_stand_for_a_dataset ... ok
+test storage::tests::an_existing_ledger_name_is_probed_past_not_reused ... ok
+test storage::tests::candidate_dirs_walks_across_midnight ... ok
+test storage::tests::compact_dry_run_touches_nothing ... ok
+test storage::tests::compact_is_idempotent ... ok
+test storage::tests::compact_keeps_schema_identical_to_writer ... ok
+test storage::tests::compact_one_row_group_per_source ... ok
+test storage::tests::compact_output_is_visible_to_read_book ... ok
+test storage::tests::compact_preserves_part_files_order ... ok
+test storage::tests::compact_recovers_after_partial_delete ... ok
+test storage::tests::compact_ref_keeps_e18_precision ... ok
+test storage::tests::compact_refuses_recovery_when_source_newer ... ok
+test storage::tests::compact_refuses_zero_row_source ... ok
+test storage::tests::compact_rejects_bad_partition_name ... ok
+test storage::tests::compact_reports_bytes_and_object_count ... ok
+test storage::tests::compact_skips_current_hour ... ok
+test storage::tests::compact_skips_single_part ... ok
+test storage::tests::identically_named_parts_in_two_hours_are_read_separately ... ok
+test storage::tests::leaf_indices_follow_the_book_schema_not_a_literal ... ok
+test storage::tests::missing_recording_is_an_error_not_an_empty_vec ... ok
+test storage::tests::missing_statistics_keep_every_group_and_force_a_filter ... ok
+test storage::tests::one_pushed_row_satisfies_the_non_empty_guard ... ok
+test storage::tests::partition_key_is_hive_shaped ... ok
+test storage::tests::query_recording_round_trips_ref_rows ... ok
+test storage::tests::ref_parts_are_interval_driven_not_row_driven ... ok
+test storage::tests::ref_roundtrip_keeps_e18_precision ... ok
+test storage::tests::ref_schema_carries_the_provenance_column ... ok
+test storage::tests::ref_stream_columns_adapt_to_the_part_shape ... ok
+test storage::tests::roundtrip_preserves_rows_and_types ... ok
+test storage::tests::row_group_selection_is_the_union_of_both_predicates ... ok
+test storage::tests::sweep_spares_a_live_writer_and_an_open_hour ... ok
+test storage::tests::two_runs_leave_two_ledgers_and_neither_is_overwritten ... ok
+test storage::tests::utc_partition_splits_on_hour_boundaries ... ok
+test storage::tests::window_filter_selects_one_window ... ok
+test storage::tests::windows_present_aggregates_by_start ... ok
+test strategy::tests::a_book_establishes_structure_but_not_content ... ok
+test strategy::tests::a_comparison_without_a_baseline_is_refused ... ok
+test strategy::tests::a_fresh_tracker_is_unbaselined ... ok
+test strategy::tests::a_gap_clears_both_axes ... ok
+test strategy::tests::a_mismatch_invalidates_both_axes ... ok
+test strategy::tests::a_moving_ladder_discards_an_in_flight_comparison ... ok
+test strategy::tests::a_new_snapshot_restores_structure_and_invalidates_content ... ok
+test strategy::tests::a_quiet_ladder_accepts_the_comparison ... ok
+test strategy::tests::a_same_millisecond_delta_after_the_batch_reaches_the_tracker ... ok
+test strategy::tests::long_running_deltas_keep_structure_intact ... ok
+test strategy::tests::test_all_strategies_metadata_valid ... ok
+test strategy::tests::test_incremental_tracker_parity_with_replay ... ok
+test strategy::tests::test_strategy_spec_json_deserialization ... ok
+test strategy::tests::the_client_cannot_detect_a_server_side_gap_or_reorder ... ok
+test strategy::tests::two_trackers_keep_independent_trust_state ... ok
+test strategy_late::tests::a_blind_recording_is_not_counted_as_a_market_without_a_quote ... ok
+test strategy_late::tests::a_fok_fill_crosses_levels_and_stops_at_the_limit ... ok
+test strategy_late::tests::a_long_shot_loses_even_when_the_price_was_high ... ok
+test strategy_late::tests::a_negative_range_bound_is_refused ... ok
+test strategy_late::tests::a_null_settled_only_field_keeps_its_key ... ok
+test strategy_late::tests::a_price_beyond_the_cap_is_a_no_match_not_a_worse_fill ... ok
+test strategy_late::tests::a_run_with_no_trades_still_produces_a_frame ... ok
+test strategy_late::tests::a_second_parity_vector_confirms_the_model_at_another_price ... ok
+test strategy_late::tests::a_settled_row_without_a_label_is_transparent_to_the_loss_run ... ok
+test strategy_late::tests::a_stake_below_wire_precision_rounds_to_zero_shares ... ok
+test strategy_late::tests::a_thin_book_reports_no_match_rather_than_filling_short ... ok
+test strategy_late::tests::a_trade_marks_whether_it_was_an_estimate ... ok
+test strategy_late::tests::a_window_range_excludes_the_windows_outside_it ... ok
+test strategy_late::tests::an_empty_ask_side_is_no_book ... ok
+test strategy_late::tests::an_estimate_above_the_cap_is_not_a_fill ... ok
+test strategy_late::tests::an_estimate_claims_no_depth_consumed ... ok
+test strategy_late::tests::an_estimate_never_enters_the_main_pnl_block ... ok
+test strategy_late::tests::an_unbounded_run_sees_every_fixture_window ... ok
+test strategy_late::tests::an_unknown_fee_category_is_refused_not_charged_at_the_crypto_rate ... ok
+test strategy_late::tests::breakeven_hit_rate_is_notional_over_net_shares ... ok
+test strategy_late::tests::daily_pnl_aggregates_settle_one_utc_day_at_a_time ... ok
+test strategy_late::tests::max_consecutive_losses_is_not_broken_by_an_unfilled_window ... ok
+test strategy_late::tests::min_stake_is_the_limit_order_minimum_in_usdc ... ok
+test strategy_late::tests::no_signal_breakdown_serializes_only_nonzero_optional_reasons ... ok
+test strategy_late::tests::norm_cdf_accuracy_check ... ok
+test strategy_late::tests::params_reject_impossible_knobs ... ok
+test strategy_late::tests::polymarket_clob_fee_collected_in_shares_accounting_invariants ... ok
+test strategy_late::tests::pre_fee_pnl_is_gross_of_fee_not_net_plus_fee ... ok
+test strategy_late::tests::rounding_config_picks_the_nearest_tick ... ok
+test strategy_late::tests::run_continuous_depth_imbalance_on_fixture ... ok
+test strategy_late::tests::run_continuous_ref_margin_missing_reference_attribution ... ok
+test strategy_late::tests::settled_only_figures_are_null_but_breakeven_survives_an_unsettled_run ... ok
+test strategy_late::tests::share_precision_follows_the_tick_not_a_minimum ... ok
+test strategy_late::tests::shares_times_price_floors_to_the_transferred_notional ... ok
+test strategy_late::tests::the_backtest_frame_carries_the_documented_keys ... ok
+test strategy_late::tests::the_diverging_stake_distinguishes_client_pre_rounding_from_the_wire_model ... ok
+test strategy_late::tests::the_fee_rate_refuses_a_category_that_escaped_the_constructor ... ok
+test strategy_late::tests::the_fee_rate_used_is_the_window_schedule_not_todays ... ok
+test strategy_late::tests::the_fixtures_frame_summary_matches_the_human_printer ... ok
+test strategy_late::tests::the_frame_carries_the_fee_rate_as_a_string ... ok
+test strategy_late::tests::the_frame_discloses_that_the_trade_amounts_are_simulated_f64 ... ok
+test strategy_late::tests::the_frames_summary_is_the_summarisers_value_verbatim ... ok
+test strategy_late::tests::the_market_order_vector_matches_the_real_fill ... ok
+test strategy_late::tests::the_progress_frames_precede_the_final_backtest_frame ... ok
+test strategy_late::tests::the_stake_is_matched_not_overspent ... ok
+test strategy_late::tests::the_summary_counts_every_outcome_separately ... ok
+test strategy_late::tests::the_trade_table_has_one_row_per_trade_plus_a_header ... ok
+test strategy_late::tests::the_verdict_separates_a_filtered_run_from_an_empty_one_and_a_strict_failure ... ok
+test strategy_late::tests::the_window_range_is_inclusive_at_both_ends ... ok
+test strategy_late::tests::the_worse_leg_grades_the_decision ... ok
+test strategy_late::tests::trades_without_a_settlement_do_not_claim_a_win ... ok
+test strategy_late::tests::twap_fair_book_health_guard_rejects_unhealthy_at_eval_and_fill ... ok
+test strategy_late::tests::twap_fair_dynamic_limit_fok_rejects_chasing_and_fills_within_cap ... ok
+test strategy_late::tests::twap_fair_exec_delay_ms_fills_at_delayed_l2_book ... ok
+test strategy_late::tests::twap_fair_max_fill_drop_rejects_falling_knife_and_allows_small_drop ... ok
+test strategy_late::tests::twap_fair_min_sigma_1s_floor_prevents_overconfident_p_fair ... ok
+test strategy_late::tests::twap_fair_other_ask_and_opp_leg_health_and_freshness_guards ... ok
+test strategy_late::tests::twap_fair_rejects_degraded_stale_target_twap ... ok
+test strategy_late::tests::twap_fair_stale_book_guard_rejects_stale_quotes ... ok
+test sweep::tests::test_calculate_max_drawdown_exact_decimal ... ok
+test sweep::tests::test_fee_multiplier_scaling_invariants ... ok
+test sweep::tests::test_parse_fee_multiplier ... ok
+test sweep::tests::test_sweep_equivalence_vs_backtest_on_fixture ... ok
+test sweep::tests::test_to_epoch_ms_parses_rfc3339_and_numbers ... ok
+test synthetic_ref::tests::a_single_outlier_does_not_move_the_median ... ok
+test synthetic_ref::tests::all_sources_stale_yields_no_price ... ok
+test synthetic_ref::tests::bitstamp_reads_the_trade_price ... ok
+test synthetic_ref::tests::coinbase_ticker_uses_the_midpoint ... ok
+test synthetic_ref::tests::cold_start_publishes_spot_before_a_twap_exists ... ok
+test synthetic_ref::tests::coverage_is_zero_when_the_newest_sample_is_stale ... ok
+test synthetic_ref::tests::kraken_v2_reads_numeric_prices ... ok
+test synthetic_ref::tests::non_tick_frames_are_ignored ... ok
+test synthetic_ref::tests::one_source_dead_degrades_and_a_recovered_source_rejoins ... ok
+test synthetic_ref::tests::out_of_order_and_duplicate_samples_are_absorbed ... ok
+test synthetic_ref::tests::parses_decimal_strings_to_e18 ... ok
+test synthetic_ref::tests::three_sources_take_the_median ... ok
+test synthetic_ref::tests::twap_is_time_weighted_not_sample_averaged ... ok
+test synthetic_ref::tests::twap_needs_a_full_window ... ok
+test synthetic_ref::tests::two_close_sources_take_the_mean ... ok
+test synthetic_ref::tests::two_disagreeing_sources_prefer_the_fresher_not_the_mean ... ok
+test synthetic_ref::tests::two_distant_sources_prefer_the_fresher ... ok
+test synthetic_ref::tests::zero_and_one_source_are_classified ... ok
+test validate::tests::a_cent_grid_market_does_not_trigger_tick_warnings ... ok
+test validate::tests::a_clean_recording_has_no_errors ... ok
+test validate::tests::a_crossed_quote_warns_but_does_not_fail ... ok
+test validate::tests::a_snapshot_and_a_delta_for_one_level_are_not_duplicates ... ok
+test validate::tests::an_empty_recording_is_a_single_error ... ok
+test validate::tests::an_empty_side_is_a_real_state_not_corruption ... ok
+test validate::tests::book_coverage_counts_windows_without_a_snapshot ... ok
+test validate::tests::coverage_reports_span_in_seconds ... ok
+test validate::tests::duplicate_groups_are_counted_per_bucket_and_summed ... ok
+test validate::tests::format_puts_errors_before_warnings ... ok
+test validate::tests::gaps_are_counted_and_reported ... ok
+test validate::tests::identical_delta_rows_are_flagged_as_duplicates ... ok
+test validate::tests::identical_snapshot_rows_are_flagged_as_duplicates ... ok
+test validate::tests::overlong_sizes_warn ... ok
+test validate::tests::prices_outside_the_unit_interval_are_errors ... ok
+test validate::tests::ref_batches_do_not_trigger_the_book_column_accesses ... ok
+test validate::tests::ref_coverage_counts_ticks_and_separates_topics ... ok
+test validate::tests::ref_coverage_on_a_ref_only_root_leaves_book_coverage_empty ... ok
+test validate::tests::ref_coverage_takes_the_newest_recv_regardless_of_stored_order ... ok
+test validate::tests::rows_far_outside_their_window_warn ... ok
+test validate::tests::tick_inference_picks_the_coarsest_tick_that_describes_the_data ... ok
+test validate::tests::time_order_is_checked_in_stored_order_not_sorted_order ... ok
+test validate::tests::time_order_spans_bucket_boundaries_with_a_global_interner ... ok
+test validate::tests::validate_emits_exactly_the_twenty_known_checks ... ok
+test validate::tests::validate_reports_rows_for_a_ref_only_root ... ok
+test vps_monitor::tests::a_live_probe_section_parses_out_of_a_transcript ... ok
+test vps_monitor::tests::a_live_view_is_built_and_reports_the_frozen_orders ... ok
+test vps_monitor::tests::a_rejection_keeps_its_slug_from_the_head_of_the_journal_line ... ok
+test vps_monitor::tests::an_absent_or_malformed_live_status_yields_no_view ... ok
+test vps_monitor::tests::clock_rules ... ok
+test vps_monitor::tests::collector_state_rules ... ok
+test vps_monitor::tests::critical_beats_warning ... ok
+test vps_monitor::tests::dir_listing_parsers ... ok
+test vps_monitor::tests::disk_boundary ... ok
+test vps_monitor::tests::drive_lag_boundary ... ok
+test vps_monitor::tests::drive_snapshot_lag_is_the_worse_side ... ok
+test vps_monitor::tests::drive_unavailable_warns ... ok
+test vps_monitor::tests::empty_transcript_is_unknown_not_healthy ... ok
+test vps_monitor::tests::invalid_grant_boundary ... ok
+test vps_monitor::tests::json_contract ... ok
+test vps_monitor::tests::lag_hours_across_utc_midnight ... ok
+test vps_monitor::tests::lag_hours_clamps_when_ahead ... ok
+test vps_monitor::tests::oom_boundary ... ok
+test vps_monitor::tests::parse_ignores_separators_and_junk ... ok
+test vps_monitor::tests::pending_backlog_boundary ... ok
+test vps_monitor::tests::real_transcript_parses_every_field ... ok
+test vps_monitor::tests::shadow_absent_keeps_none_and_omits_json_field ... ok
+test vps_monitor::tests::shadow_corrupt_json_degrades_gracefully_without_alerts ... ok
+test vps_monitor::tests::shadow_parses_warmup_and_active_tracks ... ok
+test vps_monitor::tests::ssh_failure_maps_to_critical_status ... ok
+test vps_monitor::tests::ssh_spec_parsing ... ok
+test vps_monitor::tests::stall_boundary ... ok
+test vps_monitor::tests::stall_falls_back_to_the_epoch_when_the_age_line_is_missing ... ok
+test vps_monitor::tests::summary_absent_leaves_counts_unknown ... ok
+test vps_monitor::tests::summary_parsing ... ok
+test vps_monitor::tests::sync_failed_boundary ... ok
+test wallet::tests::amounts_render_exactly ... ok
+test wallet::tests::balance_data_is_left_padded_to_a_word ... ok
+test wallet::tests::float_conversion_is_lossy_on_purpose ... ok
+test wallet::tests::hex_balances_parse ... ok
+test wallet::tests::owner_extraction_takes_the_last_twenty_bytes ... ok
+test ws::tests::a_proxy_url_never_reaches_the_endpoint_parser ... ok
+test ws::tests::a_rejected_tunnel_names_the_status ... ok
+test ws::tests::base64_matches_known_vectors ... ok
+test ws::tests::connect_request_carries_proxy_credentials ... ok
+test ws::tests::connect_request_is_well_formed ... ok
+test ws::tests::parses_paths_and_ports ... ok
+test ws::tests::parses_wss_urls ... ok
+test ws::tests::proxy_url_normalisation_accepts_bare_host_port ... ok
+test ws::tests::rejects_non_ws_schemes ... ok
+test ws::tests::the_tls_name_comes_from_the_target_not_the_proxy ... ok
+
+test result: ok. 818 passed; 0 failed; 7 ignored; 0 measured; 0 filtered out; finished in 182.52s
+

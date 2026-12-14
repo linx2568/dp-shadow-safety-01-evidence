@@ -1,0 +1,169 @@
+   Compiling deep-prediction v0.1.0 (D:\dev\projects\deep-prediction\crates\core)
+warning: use of deprecated function `tokio_rustls::rustls::crypto::ring::default_provider`: no support for post-quantum algorithms
+   --> D:\dev\projects\deep-prediction\crates\core\src\ws.rs:120:45
+    |
+120 |         tokio_rustls::rustls::crypto::ring::default_provider(),
+    |                                             ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: `deep-prediction` (lib) generated 1 warning
+   Compiling deep-prediction-desktop v0.2.0 (D:\dev\projects\deep-prediction\desktop)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 52.01s
+     Running unittests src\main.rs (target\debug\build\deep-prediction-desktop/b583d0e5138b9633\out\deep_prediction_desktop-b583d0e5138b9633.exe)
+
+running 151 tests
+test decision_page::tests::a_selection_survives_a_page_turn_without_landing_on_another_row ... ok
+test decision_page::tests::a_stale_page_clamps_to_the_last_valid_page_after_a_refresh ... ok
+test decision_page::tests::an_empty_cohort_has_no_pages_and_no_fake_total ... ok
+test decision_page::tests::equal_timestamps_are_ordered_by_the_physical_ledger_line ... ok
+test decision_page::tests::one_record_is_one_page_and_shows_its_real_total ... ok
+test decision_page::tests::page_size_changes_the_page_count_and_keeps_the_total ... ok
+test decision_page::tests::paging_does_not_touch_the_ledger_records ... ok
+test decision_page::tests::the_default_page_size_is_twenty_five_and_pages_start_at_one ... ok
+test decision_page::tests::the_last_page_is_partial_and_still_reachable ... ok
+test decision_page::tests::the_order_is_newest_first_with_the_line_number_as_tie_breaker ... ok
+test decision_page::tests::the_visible_rows_are_contiguous_and_cover_every_record_once ... ok
+test eventlog::tests::an_empty_log_renders_as_empty_not_as_an_error ... ok
+test eventlog::tests::the_level_floor_hides_everything_below_it ... ok
+test eventlog::tests::the_log_is_bounded_and_keeps_the_newest_events ... ok
+test frames::tests::a_backtest_frame_decodes_summary_funnel_and_trades ... ok
+test frames::tests::a_frame_with_extra_core_fields_still_decodes ... ok
+test frames::tests::a_full_replay_frame_decodes_without_losing_a_field ... ok
+test frames::tests::a_garbage_frame_is_an_error_the_page_can_show ... ok
+test frames::tests::a_trade_without_a_fill_status_is_not_counted_as_filled ... ok
+test frames::tests::an_absent_window_is_a_readable_frame_not_an_empty_one ... ok
+test frames::tests::an_empty_backtest_frame_has_zeroed_summaries_not_errors ... ok
+test frames::tests::an_unlabelled_leg_is_said_so_rather_than_guessed ... ok
+test frames::tests::progress_frames_carry_a_real_total ... ok
+test frames::tests::the_funnel_shows_an_unknown_core_counter_under_its_own_name ... ok
+test heat_grid::tests::a_day_is_24_hours_of_five_minute_cells ... ok
+test heat_grid::tests::a_day_that_ends_at_eight_oh_five_stops_at_slot_97 ... ok
+test heat_grid::tests::a_day_that_starts_at_one_am_keeps_the_leading_hour_empty ... ok
+test heat_grid::tests::a_day_without_windows_is_a_full_row_of_empty_cells ... ok
+test heat_grid::tests::a_fifteen_minute_window_keeps_the_five_minute_grid ... ok
+test heat_grid::tests::a_hole_keeps_its_slot_and_does_not_move_later_data ... ok
+test heat_grid::tests::a_window_crossing_midnight_spills_into_the_next_row ... ok
+test heat_grid::tests::every_cell_has_the_same_width_and_the_track_is_fully_covered ... ok
+test heat_grid::tests::slot_index_is_minute_of_day_over_five ... ok
+test heat_grid::tests::sparse_windows_leave_the_gaps_between_them ... ok
+test heat_grid::tests::the_same_slot_has_the_same_x_on_every_day ... ok
+test jobs::tests::a_failed_job_keeps_the_reason_and_no_value ... ok
+test jobs::tests::a_job_starts_in_the_idle_state ... ok
+test jobs::tests::a_restart_keeps_the_previous_value_until_the_new_one_lands ... ok
+test jobs::tests::poll_is_idempotent_and_moves_the_value_once ... ok
+test jobs::tests::progress_carries_stage_and_counts ... ok
+test panorama::tests::an_older_scan_without_storage_decodes_to_empty_values ... ok
+test panorama::tests::hours_render_as_a_date_pair_not_as_a_raw_stamp ... ok
+test panorama::tests::the_scan_metadata_decodes_with_its_wire_names ... ok
+test shadow_ledger::tests::a_bad_line_keeps_its_line_number_and_does_not_shift_the_next_one ... ok
+test shadow_ledger::tests::a_bad_pnl_marks_the_track_incomplete_instead_of_inventing_a_total ... ok
+test shadow_ledger::tests::a_duplicate_in_the_post_gate_window_keeps_both_physical_lines ... ok
+test shadow_ledger::tests::a_short_ledger_marks_the_boundary_invalid_without_moving_it ... ok
+test shadow_ledger::tests::cohort_boundary_is_the_physical_line_not_a_sorted_position ... ok
+test shadow_ledger::tests::duplicate_slugs_are_reported_without_reordering_records ... ok
+test shadow_ledger::tests::pending_is_visible_but_never_counted_as_a_side_winner ... ok
+test shadow_ledger::tests::pnl_is_summed_exactly_and_tracks_are_never_added_together ... ok
+test shadow_ledger::tests::post_gate_is_532_through_571_then_572_grows_it_to_41 ... ok
+test shadow_ledger::tests::ptb_basis_needs_both_sides_and_is_never_zero_when_one_is_missing ... ok
+test shadow_ledger::tests::shadow_ledger_10c_snapshot_matches_the_report ... ignored, needs DEEP_PREDICTION_SHADOW_LEDGER pointing at the real 10C ledger
+test shadow_ledger::tests::statuses_are_classified_per_track_and_unknown_names_survive ... ok
+test sidebar_path::tests::a_long_path_keeps_its_identifying_tail ... ok
+test sidebar_path::tests::a_non_ascii_path_is_cut_on_a_character_boundary ... ok
+test sidebar_path::tests::a_ready_root_offers_the_full_path_and_the_tail_separately ... ok
+test sidebar_path::tests::a_short_path_is_shown_whole_without_a_leading_ellipsis ... ok
+test sidebar_path::tests::the_copy_feedback_never_claims_a_copy_that_did_not_happen ... ok
+test sidebar_path::tests::the_elided_line_never_exceeds_the_sidebar_column ... ok
+test sidebar_path::tests::the_parts_line_keeps_both_counters_or_says_it_has_none ... ok
+test sidebar_path::tests::the_start_is_moved_to_a_segment_boundary_not_a_mid_word_cut ... ok
+test sidebar_path::tests::the_three_root_states_are_distinguishable ... ok
+test state::tests::a_cached_panorama_is_only_used_for_the_same_fingerprint ... ok
+test state::tests::an_absent_ratio_is_a_dash_not_zero_percent ... ok
+test state::tests::an_empty_env_value_falls_through_to_the_next_source ... ok
+test state::tests::an_explicit_root_wins_over_the_repository ... ok
+test state::tests::bytes_and_ages_read_as_expected ... ok
+test state::tests::offline_mode_defaults_to_online_and_accepts_false_spellings ... ok
+test state::tests::signed_amounts_keep_their_sign ... ok
+test state::tests::stamps_render_in_cst ... ok
+test state::tests::the_launch_flag_is_the_second_spelling_of_offline ... ok
+test state::tests::truncation_is_char_boundary_safe ... ok
+test state::tests::zero_is_a_dash_not_a_date ... ok
+test tests::a_shadow_target_only_matches_its_own_exact_window_start ... ok
+test tests::an_incomplete_catalogue_is_not_parametrised_by_guessing ... ok
+test tests::dpi_context_is_per_monitor_v2_not_unaware ... ok
+test tests::eight_pages_with_groups_distinct_labels_and_scroll_owners ... ok
+test tests::rail_marks_cover_every_page_and_are_not_the_labels ... ok
+test tests::replay_params_come_from_the_strategy_catalogue ... ok
+test tests::signal_offset_is_the_time_inside_the_window_not_a_skipped_landing ... ok
+test tests::the_inspector_shortcut_is_the_documented_one ... ok
+test theme::tests::elapsed_renders_three_units_only ... ok
+test theme::tests::state_colours_clear_the_contrast_floor_on_the_panel ... ok
+test theme::tests::text_tokens_clear_the_contrast_floor_on_both_surfaces ... ok
+test ui_tests::a_failed_archive_scan_is_a_reported_error_not_an_empty_page ... ok
+test ui_tests::a_quality_cell_click_opens_that_window_in_replay ... ok
+test ui_tests::a_shadow_decision_opens_its_exact_replay_window_then_research_scope ... ok
+test ui_tests::a_shadow_window_absent_from_the_archive_is_unavailable_not_a_nearby_window ... ok
+test ui_tests::a_shrinking_ledger_clamps_the_page_back_into_range ... ok
+test ui_tests::a_shrunk_window_still_lays_out_every_page ... ok
+test ui_tests::a_stale_snapshot_is_labelled_stale_not_book_available ... ok
+test ui_tests::an_empty_cohort_shows_an_empty_state_instead_of_a_fake_pager ... ok
+test ui_tests::an_instant_click_sets_the_model_offset ... ok
+test ui_tests::clicking_a_nav_item_switches_the_page ... ok
+test ui_tests::cohort_ranges_are_published_to_the_accessibility_tree_with_the_right_lines ... ok
+test ui_tests::collapsing_the_rail_keeps_navigation_working ... ok
+test ui_tests::every_nav_item_reaches_its_page ... ok
+test ui_tests::first_valid_book_is_an_opt_in_jump_not_a_default ... ok
+test ui_tests::header_refresh_is_local_and_never_starts_a_probe ... ok
+test ui_tests::inspector_can_collapse_without_growing_the_books ... ok
+test ui_tests::nav_hit_areas_survive_100_150_200_percent_scaling ... ok
+test ui_tests::offline_mode_hides_every_production_probe_control ... ok
+test ui_tests::replay_exposes_window_and_frame_status_as_two_layers ... ok
+test ui_tests::replay_keeps_both_books_and_the_clock_at_1180_by_720 ... ok
+test ui_tests::replay_keeps_each_leg_status_independent ... ok
+test ui_tests::replay_keyboard_commands_reach_the_same_model ... ok
+test ui_tests::replay_navigation_moves_the_window_and_resets_the_instant ... ok
+test ui_tests::startup_is_local_only_and_offline_probe_is_refused ... ok
+test ui_tests::the_cohort_pager_defaults_to_twenty_five_newest_first_with_a_real_range ... ok
+test ui_tests::the_first_page_announces_the_start_boundary ... ok
+test ui_tests::the_heat_rows_share_one_axis_and_keep_partial_days_short ... ok
+test ui_tests::the_hour_axis_shares_the_cell_tracks_coordinates ... ok
+test ui_tests::the_last_page_announces_the_end_boundary ... ok
+test ui_tests::the_last_page_is_reachable_and_clamped ... ok
+test ui_tests::the_page_size_choice_is_offered_and_changes_the_page_count ... ok
+test ui_tests::the_sidebar_keeps_the_tail_of_a_long_path_and_offers_a_copy ... ok
+test ui_tests::the_sidebar_states_a_missing_root_instead_of_showing_a_stub_path ... ok
+test ui_tests::turning_the_page_does_not_select_a_different_decision ... ok
+test views_archive::tests::a_long_report_is_compressed_into_readable_segments_that_keep_the_worst_window ... ok
+test views_archive::tests::an_unmapped_reason_is_truncated_on_a_char_boundary ... ok
+test views_archive::tests::every_reason_the_core_emits_has_a_chinese_label ... ok
+test views_archive::tests::paging_clamps_a_stale_page_instead_of_panicking ... ok
+test views_archive::tests::type_labels_are_the_three_the_core_can_produce ... ok
+test views_backtest::tests::a_frame_without_parameters_does_not_get_a_fabricated_line ... ok
+test views_backtest::tests::catalogue_parameters_reach_the_request_verbatim ... ok
+test views_backtest::tests::paging_clamps_a_stale_page_instead_of_panicking ... ok
+test views_backtest::tests::the_funnel_keeps_the_core_counters_and_orders_them ... ok
+test views_backtest::tests::the_request_fixes_btc_and_the_strategy_and_takes_only_three_choices ... ok
+test views_diag::tests::the_secret_list_names_the_trading_identity_variables ... ok
+test views_live::tests::an_active_live_runner_is_the_alarming_state_not_a_good_one ... ok
+test views_live::tests::the_live_page_offers_no_write_action_at_all ... ok
+test views_monitor::tests::an_ssh_timeout_is_reported_as_a_timeout ... ok
+test views_monitor::tests::collector_memory_is_rendered_in_units_not_raw_bytes ... ok
+test views_monitor::tests::part_age_tones_escalate_where_the_recorder_would_be_called_silent ... ok
+test views_monitor::tests::service_states_map_to_named_pills_not_to_raw_words ... ok
+test views_monitor::tests::warmup_is_a_count_until_it_is_a_fact ... ok
+test views_overview::tests::a_window_after_midnight_starts_the_next_row_at_slot_zero ... ok
+test views_overview::tests::absent_is_a_blind_sub_case_not_a_fourth_bucket ... ok
+test views_overview::tests::every_row_places_a_slot_at_the_same_fraction_of_its_track ... ok
+test views_overview::tests::the_matrix_is_one_cst_day_per_row_and_one_five_minute_cell ... ok
+test views_replay::tests::a_fifteen_minute_window_gets_fifteen_minute_offsets ... ok
+test views_replay::tests::a_full_window_can_still_have_a_blind_instant ... ok
+test views_replay::tests::a_missing_level_does_not_fake_a_book ... ok
+test views_replay::tests::a_stale_snapshot_is_not_book_available ... ok
+test views_replay::tests::degraded_l1_is_no_snapshot_not_book_available ... ok
+test views_replay::tests::every_window_opens_at_offset_zero ... ok
+test views_replay::tests::first_valid_offset_reads_the_curve_not_a_constant ... ok
+test views_replay::tests::offset_labels_name_the_open_and_the_close ... ok
+test views_replay::tests::offsets_belong_to_the_window_they_label ... ok
+
+test result: ok. 150 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 5.28s
+

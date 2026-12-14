@@ -1,0 +1,152 @@
+{
+ "_task": "DP-SHADOW-GENERATION-SAFETY-01 (+ 02B Evidence Finalization)",
+ "_generated": "2026-12-14",
+ "_mode": "local source + tests; NOT deployed",
+ "_authorization": "R-1/R-2 local fixes authorized; production deployment NOT authorized",
+ "deliverables": [
+  {
+   "path": "DP-SHADOW-GENERATION-SAFETY-01-REPORT.md",
+   "bytes": 26827,
+   "mime": "text/markdown",
+   "sha256": "2A4FA242322126EE1331085BC623AB10D3CC9B4E30FEC45A1ECBE5AE71250116",
+   "role": "REPORT"
+  },
+  {
+   "path": "DP-SHADOW-GENERATION-SAFETY-01-VERIFICATION.json",
+   "bytes": 5484,
+   "mime": "application/json",
+   "sha256": "FB119C5303BE2035B55CBBB544AD085A3C0C28EE078FD5F965E967C80315FBA9",
+   "role": "VERIFICATION"
+  },
+  {
+   "path": "DP-SHADOW-EXECUTION-EVIDENCE-02B-REPORT.md",
+   "bytes": 23564,
+   "mime": "text/markdown",
+   "sha256": "70B85211D1EF543ABC91617D8E455CFFE28A37030F98DA436094054576C93A20",
+   "role": "REPORT"
+  },
+  {
+   "path": "DP-SHADOW-EXECUTION-EVIDENCE-02B-GENERATION-FLOW.md",
+   "bytes": 18504,
+   "mime": "text/markdown",
+   "sha256": "E0912406EA182D0A2BDBB6B43D5DAEC3E79CC990389109E0660E4454BA368757",
+   "role": "FLOW"
+  },
+  {
+   "path": "DP-SHADOW-EXECUTION-EVIDENCE-02B-schema.json",
+   "bytes": 18771,
+   "mime": "application/schema+json",
+   "sha256": "71D9407C1319A773B8A28998F794E94F31718B2A806C63D8EFD8C1217EA5B6EA",
+   "role": "SCHEMA"
+  },
+  {
+   "path": "DP-SHADOW-EXECUTION-EVIDENCE-02B-SAMPLE.json",
+   "bytes": 1926,
+   "mime": "application/json",
+   "sha256": "77630AB26A78BAD9B73CBCA514E459608BDEFF4A0F2EF7CDBCFD5F664981F987",
+   "role": "SAMPLE"
+  },
+  {
+   "path": "DP-SHADOW-EXECUTION-EVIDENCE-02B-data-dictionary.md",
+   "bytes": 28114,
+   "mime": "text/markdown",
+   "sha256": "EF5ED2140D2B516574FE13155B1E493A71EF8F1CC58C0DF20DCD04E3300C1BAC",
+   "role": "DOC"
+  },
+  {
+   "path": "DP-SHADOW-EXECUTION-EVIDENCE-02B-code-delta.rs",
+   "bytes": 57726,
+   "mime": "text/plain",
+   "sha256": "913F291549E9B06B1C807A5FCE095D91FD4D71DB1965C8CC5A5CC5B974F8AF11",
+   "role": "DELTA"
+  }
+ ],
+ "source_files": [
+  {
+   "file": "crates/core/src/generation.rs",
+   "bytes_now": 10528,
+   "sha256_now": "F7FAF0A13547AECC0119F5FA9954190DC6FC58128EF877A8C6F35E78FD0262F9"
+  },
+  {
+   "file": "crates/core/src/strategy.rs",
+   "bytes_now": 76443,
+   "sha256_now": "029BD1625E5D88128DB8FE71EF9FE0FD435BF1D66323C675BE9E88A3C44EA5CC"
+  },
+  {
+   "file": "crates/core/src/shadow.rs",
+   "bytes_now": 613005,
+   "sha256_now": "14F11A2DC35A7EF91D4C5E82A7184ECD71FE20D9CED7BBEECE0E2ABB54E9FA1E"
+  },
+  {
+   "file": "crates/core/src/shadow_evidence.rs",
+   "bytes_now": 120639,
+   "sha256_now": "5803F7F4117B237CA4F68D57A3EA1533BB5B8CCC97797036378BA6FBCEA1552B"
+  },
+  {
+   "file": "crates/core/src/admission.rs",
+   "bytes_now": 26842,
+   "sha256_now": "448488A53371128485BEE025E5735A5491AE2FBE2862CD76C7C463FBEFF1E2AA"
+  },
+  {
+   "file": "crates/core/src/lib.rs",
+   "bytes_now": 2157,
+   "sha256_now": "E2FEDCA368E2ABAB957ADC381EDE8B7CDA5AE3DC35889DC697C84765E7301F16"
+  }
+ ],
+ "tests": {
+  "core": "818 passed / 0 failed / 7 ignored (serial)",
+  "desktop": "150 passed / 0 failed / 1 ignored (serial)",
+  "new_this_round": 10,
+  "safety01_total_new": 17,
+  "fill_parity": "60 cases, byte-identical, sha256 17BB1821F66EE7F1F62890AAC3D6A9E3048A39FF1A48918EB4EFBCCA27DD1BC4"
+ },
+ "schema": {
+  "version": "shadow-execution-evidence-v2",
+  "structure_changed": false,
+  "descriptions_changed": [
+   "book.generation (legacy alias)",
+   "time.anomaly (scope of the enum)"
+  ],
+  "writer_e2_gate_now_includes": "active_generation_at_sample present and equality; generation_source == rx_batch",
+  "numeric_equalities_enforced_by": "writer"
+ },
+ "scope_split": {
+  "02b_evidence_only": [
+   "sticky generation_status",
+   "E2 active/source gate",
+   "schema descriptions"
+  ],
+  "safety01_behaviour_change": [
+   "rotation invalidation (R-1)",
+   "stale frame rejection (R-2)",
+   "pending_generation floor"
+  ],
+  "note": "R-1/R-2 are behaviour fixes, not evidence-only; do not merge the two acceptance scopes."
+ },
+ "deployment_risk": {
+  "deployed": false,
+  "expected_effect": "signals are refused while a window has no baseline after rotation (fail-closed by design)",
+  "observe_before_deploy": "rate and duration of WAITING_FOR_FRESH_SNAPSHOT rejections in the shadow environment",
+  "untouched": [
+   "Kill Switch",
+   "credentials",
+   "session keys",
+   "exec/submit path",
+   "PM_LIVE_*"
+  ]
+ },
+ "git": {
+  "head": "af7eaa08c3b99247fe9927ec971bd3ed86daee04",
+  "branch": "main",
+  "ahead": 34,
+  "behind": 0,
+  "committed": false,
+  "pushed": false
+ },
+ "refreshed_prior_deliverable": {
+  "path": "DP-SHADOW-EXECUTION-EVIDENCE-02B-MANIFEST.json",
+  "bytes": 10857,
+  "sha256": "7AC9A0B98EBA0D0962EE2A636260B8854A44125624D33F41D9201F1F5E53923F",
+  "why": "prior task's manifest, refreshed here (818/150, R-1/R-2 fixed_by_safety01, recomputed hashes)"
+ }
+}

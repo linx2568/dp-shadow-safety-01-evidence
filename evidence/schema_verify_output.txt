@@ -1,0 +1,29 @@
+=== 1. schema meta-valid ===
+  Draft2020-12 meta-schema: OK
+=== 2. SAMPLE (an E2 record the writer produced) validates ===
+  valid: True
+=== 3. a v1 record is REJECTED by the v2 const ===
+  v1 accepted: False (expected False)
+  first reason: ['schema_version'] 'shadow-execution-evidence-v2' was expected
+=== 4. writer/schema field agreement (required vs emitted) ===
+  top            required==emitted: True
+  book           required==emitted: True
+  time           required==emitted: True
+  walk           required==emitted: True
+  recomputation  required==emitted: True
+  all objects agree: True
+=== 5. negative mutations: what the schema can and cannot catch ===
+  book_generation null                                     schema-accepts=False
+  generation_id != book_generation (numeric: writer-only)  schema-accepts=True
+  active != book (numeric: writer-only)                    schema-accepts=True
+  active missing (null)                                    schema-accepts=False
+  status not MATCHED                                       schema-accepts=False
+  source not rx_batch                                      schema-accepts=False
+  missing generation_source                                schema-accepts=False
+  unknown generation_status value                          schema-accepts=False
+  schema_version v1                                        schema-accepts=False
+=== 6. degradation vocabulary in the schema ===
+  anomaly enum has active_generation_missing: False
+  anomaly enum has generation_source_not_supplied: False
+SAFE_PY_EXIT code=0 reason=exited peak_job=16.54MiB log=C:\Users\Linx\AppData\Local\Temp\dp-r2r1\safe_python_verify2.jsonl
+0

@@ -1,0 +1,258 @@
+{
+ "_task": "DP-SHADOW-EXECUTION-EVIDENCE-02B",
+ "_generated": "2026-12-14",
+ "_mode": "local source implementation; NOT deployed",
+ "_authorization": "Generation Stage 2 approved for local implementation only. No deploy, no restart, no live trading.",
+ "deliverables": [
+  {
+   "path": "DP-SHADOW-EXECUTION-EVIDENCE-02B-REPORT.md",
+   "bytes": 23564,
+   "mime": "text/markdown",
+   "sha256": "70B85211D1EF543ABC91617D8E455CFFE28A37030F98DA436094054576C93A20",
+   "role": "REPORT"
+  },
+  {
+   "path": "DP-SHADOW-EXECUTION-EVIDENCE-02B-GENERATION-FLOW.md",
+   "bytes": 18504,
+   "mime": "text/markdown",
+   "sha256": "E0912406EA182D0A2BDBB6B43D5DAEC3E79CC990389109E0660E4454BA368757",
+   "role": "FLOW"
+  },
+  {
+   "path": "DP-SHADOW-EXECUTION-EVIDENCE-02B-schema.json",
+   "bytes": 18771,
+   "mime": "application/schema+json",
+   "sha256": "71D9407C1319A773B8A28998F794E94F31718B2A806C63D8EFD8C1217EA5B6EA",
+   "role": "SCHEMA"
+  },
+  {
+   "path": "DP-SHADOW-EXECUTION-EVIDENCE-02B-SAMPLE.json",
+   "bytes": 1926,
+   "mime": "application/json",
+   "sha256": "77630AB26A78BAD9B73CBCA514E459608BDEFF4A0F2EF7CDBCFD5F664981F987",
+   "role": "SAMPLE"
+  },
+  {
+   "path": "DP-SHADOW-EXECUTION-EVIDENCE-02B-data-dictionary.md",
+   "bytes": 28114,
+   "mime": "text/markdown",
+   "sha256": "EF5ED2140D2B516574FE13155B1E493A71EF8F1CC58C0DF20DCD04E3300C1BAC",
+   "role": "DOC"
+  },
+  {
+   "path": "DP-SHADOW-EXECUTION-EVIDENCE-02B-code-delta.rs",
+   "bytes": 57726,
+   "mime": "text/plain",
+   "sha256": "913F291549E9B06B1C807A5FCE095D91FD4D71DB1965C8CC5A5CC5B974F8AF11",
+   "role": "DELTA"
+  }
+ ],
+ "source": [
+  {
+   "file": "crates/core/src/generation.rs",
+   "bytes_now": 10528,
+   "sha256_now": "F7FAF0A13547AECC0119F5FA9954190DC6FC58128EF877A8C6F35E78FD0262F9"
+  },
+  {
+   "file": "crates/core/src/strategy.rs",
+   "bytes_now": 76443,
+   "sha256_now": "029BD1625E5D88128DB8FE71EF9FE0FD435BF1D66323C675BE9E88A3C44EA5CC"
+  },
+  {
+   "file": "crates/core/src/shadow.rs",
+   "bytes_now": 613005,
+   "sha256_now": "14F11A2DC35A7EF91D4C5E82A7184ECD71FE20D9CED7BBEECE0E2ABB54E9FA1E"
+  },
+  {
+   "file": "crates/core/src/shadow_evidence.rs",
+   "bytes_now": 120639,
+   "sha256_now": "5803F7F4117B237CA4F68D57A3EA1533BB5B8CCC97797036378BA6FBCEA1552B"
+  },
+  {
+   "file": "crates/core/src/admission.rs",
+   "bytes_now": 26842,
+   "sha256_now": "448488A53371128485BEE025E5735A5491AE2FBE2862CD76C7C463FBEFF1E2AA"
+  },
+  {
+   "file": "crates/core/src/lib.rs",
+   "bytes_now": 2157,
+   "sha256_now": "E2FEDCA368E2ABAB957ADC381EDE8B7CDA5AE3DC35889DC697C84765E7301F16"
+  }
+ ],
+ "repo": {
+  "head": "af7eaa08c3b99247fe9927ec971bd3ed86daee04",
+  "branch": "main",
+  "ahead": 34,
+  "committed": false,
+  "pushed": false
+ },
+ "tests": {
+  "core": "818 passed / 0 failed / 7 ignored (single-threaded)",
+  "desktop": "150 passed / 0 failed / 1 ignored (single-threaded)",
+  "before_02b": 763,
+  "added": 41,
+  "replaced": 3,
+  "net": 38,
+  "note": "801 = 763 + 41 - 3. SAFETY-01 then added 7, this round added 10 -> 818.",
+  "superseded": "the earlier '798 passed' line was a pre-end-to-end single-threaded intermediate; superseded by the 818 serial run",
+  "end_to_end_execute_due_tracks": {
+   "tests": 3,
+   "path": "RxProbe -> batch -> tracker -> execute_due_tracks -> ExecutionEvidence",
+   "note": "drives a real admitted signal to DelayExecState::Done and reads the engine's own stored evidence",
+   "fixture_note": "window start is derived from the live clock anchor; DP09_START_S is in the past and would correctly grade E1 for eval_before_clock_anchor"
+  },
+  "safety01_additional": {
+   "tests": 17,
+   "full_path": 4,
+   "names": [
+    "rotation_invalidates_both_legs_old_books_immediately",
+    "rotation_notice_keeps_a_newer_baseline",
+    "pre_snapshot_delta_on_new_generation_is_rejected",
+    "late_old_generation_delta_is_rejected_by_the_engine",
+    "stale_snapshot_is_rejected_by_the_engine",
+    "degraded_provenance_stays_degraded_until_a_fresh_snapshot",
+    "b2b_a_missing_active_generation_forces_e1",
+    "a_snapshot_in_the_same_millisecond_clears_pollution",
+    "a_stale_snapshot_after_rotation_cannot_rebuild_the_old_book",
+    "a_stale_delta_after_rotation_is_graded_superseded",
+    "rotation_invalidates_only_the_legs_that_are_stale",
+    "evidence_safety_end_to_end_rotation_blocks_the_stale_book_and_recovers",
+    "evidence_safety_end_to_end_sticky_superseded_until_a_fresh_snapshot",
+    "evidence_safety_end_to_end_active_generation_missing_is_e1",
+    "evidence_safety_end_to_end_active_generation_mismatch_is_e1",
+    "a_not_supplied_generation_source_cannot_be_e2",
+    "every_generation_condition_is_individually_required_for_e2"
+   ]
+  }
+ },
+ "behaviour_unchanged": {
+  "filled": true,
+  "entry_price": true,
+  "shares": true,
+  "notional": true,
+  "pnl": true,
+  "simulate_buy_usdc_exact_edited": false,
+  "evidence": "60-case fill grid re-run after SAFETY-01: byte-identical to the R1 baseline",
+  "baseline_sha256": "17BB1821F66EE7F1F62890AAC3D6A9E3048A39FF1A48918EB4EFBCCA27DD1BC4",
+  "regenerated_sha256": "17BB1821F66EE7F1F62890AAC3D6A9E3048A39FF1A48918EB4EFBCCA27DD1BC4",
+  "bytes": 3084,
+  "re_run": "2026-12-14, DP_R2R1_COMPARISON_OUT dump vs docs/DP-SHADOW-EXECUTION-EVIDENCE-02A-R1-comparison.tsv"
+ },
+ "generation_model": {
+  "module": "crates/core/src/generation.rs (neutral; avoids a strategy<->shadow_evidence cycle)",
+  "book_generation": "authoritative: the generation that produced the book state the walk used",
+  "active_generation_at_sample": "contrast only; never substituted for book_generation",
+  "statuses": [
+   "GENERATION_MATCHED",
+   "GENERATION_UNKNOWN",
+   "GENERATION_MISMATCH",
+   "GENERATION_SUPERSEDED",
+   "WAITING_FOR_FRESH_SNAPSHOT"
+  ],
+  "historical_status_retained": "NOT_CAPTURED_IN_STEP_1 (parses, still grades E1)",
+  "propagation": "BookEvents.generation -> on_book_events_from -> apply_snapshot_levels_with_generation -> tracker -> book_evidence_at",
+  "never_looked_up_at_execution_time": true,
+  "unknown_string_becomes": "GENERATION_MISMATCH (never MATCHED)"
+ },
+ "tracker_init_audit": {
+  "struct_literals": 0,
+  "default_impl": false,
+  "derive_default": false,
+  "construction_sites": "all via new()",
+  "fields_explicitly_initialised": [
+   "book_generation",
+   "generation_status",
+   "generation_source",
+   "pending_generation"
+  ],
+  "clone_path": "derived Clone copies provenance",
+  "reset_gap_path": "explicitly Unknown",
+  "test": "a_full_book_without_provenance_stays_unknown + b1",
+  "pending_generation_note": "rotation floor added by SAFETY-01; reset in new(), cleared when an admitted snapshot lands and on the data-gap branch"
+ },
+ "existing_risks_recorded": {
+  "R-1": {
+   "summary": "watchdog rebuild and guided rotation did NOT emit BookMsg::Disconnected, so the old generation's book stayed tradeable until a fresh snapshot",
+   "changed_by_02b": false,
+   "fixed_by": "DP-SHADOW-GENERATION-SAFETY-01",
+   "evidence_behaviour": "rotation now invalidates both legs immediately; a stale complete snapshot cannot rebuild the book (pending_generation floor)"
+  },
+  "R-2": {
+   "summary": "a frame rejected by note_frame (old generation) was still enqueued and applied",
+   "changed_by_02b": false,
+   "fixed_by": "DP-SHADOW-GENERATION-SAFETY-01",
+   "currently_reachable": "blocked at both enqueue and consume"
+  }
+ },
+ "schema": {
+  "version": "shadow-execution-evidence-v2",
+  "v1_records": "rejected by the v2 const; cannot be misread as verified",
+  "old_json_compatibility": "parses via serde defaults; re-grades to E1",
+  "numeric_equalities_in_schema": false,
+  "numeric_equalities_enforced_by": "writer",
+  "e2_if_then_requires": [
+   "generation_status == GENERATION_MATCHED",
+   "generation_source == rx_batch",
+   "active_generation_at_sample is an integer",
+   "book_generation / generation_id are integers",
+   "generation (v1 alias) is null"
+  ],
+  "structural_change_by_safety01": "none",
+  "descriptions_aligned_by_safety01": [
+   "book.generation is a legacy alias only",
+   "time.anomaly does not enumerate generation tags"
+  ],
+  "sample_rebuilt_and_validated": true
+ },
+ "book_received_ms_semantics": {
+  "book_snapshot_ms": "receive instant of the frame that established the current book anchor",
+  "book_received_ms": "receive instant of the newest event that changed the book (snapshot OR delta)",
+  "assumed_ordered": false,
+  "renamed": false,
+  "reordered_or_corrected": false
+ },
+ "deployment_risk": {
+  "R-1_unfixed": false,
+  "R-1_fixed_by": "DP-SHADOW-GENERATION-SAFETY-01 (local source only)",
+  "records_dowgraded_in_rotation_window": "yes, correctly",
+  "record_growth_per_line_bytes": 120,
+  "migration_required": false,
+  "deployed": false
+ },
+ "historical_ledger": {
+  "records": 571,
+  "with_evidence": 0,
+  "migrated": false,
+  "backfilled": false
+ },
+ "input_ledger": {
+  "bytes": 733811,
+  "sha256_after_run": "275ADE9727336A6F9235E00C45AAFF263764095B3E7C71F7719C9631F4F9B344",
+  "unmodified": true
+ },
+ "known_limits": [
+  "generation proves internal state attribution, not external market truth; E3 still needs independent corroboration",
+  "E4 still needs a real venue order receipt",
+  "the anchor's absolute correctness remains unverified (one SystemTime read at startup)",
+  "R-1 (rotation without a disconnect gap) was an existing simulator behaviour and is fixed locally by DP-SHADOW-GENERATION-SAFETY-01; not deployed"
+ ],
+ "boundaries": [
+  "No SSH. No VPS access. No deploy or restart of dp-shadow.",
+  "No production Shadow file modified. No dp-live started. Kill switch unchanged.",
+  "No real credentials loaded. No real orders sent.",
+  "No strategy/Gate behaviour change. DP-RESEARCH-02 preregistration untouched.",
+  "No repo-wide cargo fmt. No user uncommitted change overwritten.",
+  "Nothing added, committed or pushed to the main project."
+ ],
+ "book_vs_active_comparison": {
+  "A_steady": "book=4 active=4 MATCHED E2",
+  "B_rotated_before_fresh_snapshot": "pre-SAFETY-01: book=4 active=5 MATCHED-but-writer-E1 (active_generation_mismatch); post-SAFETY-01: book discarded, WAITING_FOR_FRESH_SNAPSHOT, E1",
+  "C_fresh_snapshot_landed": "book=5 active=5 MATCHED E2",
+  "D_late_older_delta": "pre-SAFETY-01: book=5 active=5 SUPERSEDED E1; post-SAFETY-01: delta rejected at admission, book untouched, E1",
+  "E_newer_delta_old_book": "book=4 active=5 WAITING_FOR_FRESH_SNAPSHOT E1",
+  "F_no_source": "book=null active=null UNKNOWN E1",
+  "G_stage_1_record": "book=null active=null NOT_CAPTURED_IN_STEP_1 E1",
+  "_note": "rows B and D describe the pre-SAFETY-01 behaviour (book still MATCHED/SUPERSEDED with the old ladder present); after R-1 the rotated leg has no book at all, so B becomes WAITING_FOR_FRESH_SNAPSHOT with an empty ladder and a late older delta is rejected without touching it"
+ },
+ "_finalized": "2026-12-14 by DP-SHADOW-GENERATION-SAFETY-01 (numbers re-run, SAMPLE rebuilt, schema validated)"
+}

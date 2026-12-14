@@ -1,0 +1,158 @@
+{
+ "_task": "DP-SHADOW-GENERATION-SAFETY-01",
+ "_generated": "2026-12-14",
+ "_mode": "local source + tests only; NOT deployed",
+ "_note": "Every number below is a captured command result. Re-run the same commands to reproduce.",
+ "commands": {
+  "core_lib_serial": {
+   "command": "cargo test -p deep-prediction --lib -- --test-threads=1",
+   "result_line": "test result: ok. 818 passed; 0 failed; 7 ignored; 0 measured; 0 filtered out; finished in 182.52s",
+   "passed": 818,
+   "failed": 0,
+   "ignored": 7,
+   "raw_log": "%TEMP%\\dp-r2r1\\core_test_serial.txt"
+  },
+  "desktop_serial": {
+   "command": "cd desktop && cargo test --bin deep-prediction-desktop -- --test-threads=1",
+   "result_line": "test result: ok. 150 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 5.28s",
+   "passed": 150,
+   "failed": 0,
+   "ignored": 1,
+   "raw_log": "%TEMP%\\dp-r2r1\\desktop_test_serial.txt"
+  },
+  "fill_parity_60": {
+   "command": "$env:DP_R2R1_COMPARISON_OUT=<path>; cargo test --lib -- --test-threads=1 r2r1_comparison_dump_is_deterministic",
+   "bytes": 3084,
+   "sha256": "17BB1821F66EE7F1F62890AAC3D6A9E3048A39FF1A48918EB4EFBCCA27DD1BC4",
+   "baseline_bytes": 3084,
+   "baseline_sha256": "17BB1821F66EE7F1F62890AAC3D6A9E3048A39FF1A48918EB4EFBCCA27DD1BC4",
+   "byte_identical": true,
+   "rows": 60
+  },
+  "sample_rebuild": {
+   "command": "$env:DP_02B_SAMPLE_OUT=<path>; cargo test --lib -- --test-threads=1 b9_sample_dump_is_the_real_build_output",
+   "delivered_bytes": 1926,
+   "delivered_sha256": "77630AB26A78BAD9B73CBCA514E459608BDEFF4A0F2EF7CDBCFD5F664981F987",
+   "regenerated_bytes": 1926,
+   "regenerated_sha256": "77630AB26A78BAD9B73CBCA514E459608BDEFF4A0F2EF7CDBCFD5F664981F987",
+   "byte_identical": true
+  },
+  "schema_validation": {
+   "command": "pwsh -File tools/safe-python/Invoke-SafePython.ps1 -Profile small -PythonArgs @(verify_safety01.py)",
+   "schema_meta_valid": true,
+   "sample_valid": true,
+   "v1_sample_rejected": true,
+   "required_equals_emitted_all_objects": true,
+   "raw_log": "%TEMP%\\dp-r2r1\\schema_verify_output.txt"
+  }
+ },
+ "test_arithmetic": {
+  "before_02b": 763,
+  "02b_added": 41,
+  "02b_replaced": 3,
+  "02b_net": 38,
+  "after_02b": 801,
+  "safety01_round1": 7,
+  "safety01_round2": 10,
+  "after_safety01": 818,
+  "check": "763 + 41 - 3 = 801; 801 + 7 = 808; 808 + 10 = 818",
+  "superseded_number": "798 was a single-threaded intermediate taken before the 3 end-to-end 02B tests existed; it is no longer quoted anywhere"
+ },
+ "source_files": [
+  {
+   "file": "crates/core/src/generation.rs",
+   "bytes_now": 10528,
+   "sha256_now": "F7FAF0A13547AECC0119F5FA9954190DC6FC58128EF877A8C6F35E78FD0262F9"
+  },
+  {
+   "file": "crates/core/src/strategy.rs",
+   "bytes_now": 76443,
+   "sha256_now": "029BD1625E5D88128DB8FE71EF9FE0FD435BF1D66323C675BE9E88A3C44EA5CC"
+  },
+  {
+   "file": "crates/core/src/shadow.rs",
+   "bytes_now": 613005,
+   "sha256_now": "14F11A2DC35A7EF91D4C5E82A7184ECD71FE20D9CED7BBEECE0E2ABB54E9FA1E"
+  },
+  {
+   "file": "crates/core/src/shadow_evidence.rs",
+   "bytes_now": 120639,
+   "sha256_now": "5803F7F4117B237CA4F68D57A3EA1533BB5B8CCC97797036378BA6FBCEA1552B"
+  },
+  {
+   "file": "crates/core/src/admission.rs",
+   "bytes_now": 26842,
+   "sha256_now": "448488A53371128485BEE025E5735A5491AE2FBE2862CD76C7C463FBEFF1E2AA"
+  },
+  {
+   "file": "crates/core/src/lib.rs",
+   "bytes_now": 2157,
+   "sha256_now": "E2FEDCA368E2ABAB957ADC381EDE8B7CDA5AE3DC35889DC697C84765E7301F16"
+  }
+ ],
+ "deliverables": [
+  {
+   "path": "DP-SHADOW-EXECUTION-EVIDENCE-02B-REPORT.md",
+   "bytes": 23564,
+   "mime": "text/markdown",
+   "sha256": "70B85211D1EF543ABC91617D8E455CFFE28A37030F98DA436094054576C93A20",
+   "role": "REPORT"
+  },
+  {
+   "path": "DP-SHADOW-EXECUTION-EVIDENCE-02B-GENERATION-FLOW.md",
+   "bytes": 18504,
+   "mime": "text/markdown",
+   "sha256": "E0912406EA182D0A2BDBB6B43D5DAEC3E79CC990389109E0660E4454BA368757",
+   "role": "FLOW"
+  },
+  {
+   "path": "DP-SHADOW-EXECUTION-EVIDENCE-02B-schema.json",
+   "bytes": 18771,
+   "mime": "application/schema+json",
+   "sha256": "71D9407C1319A773B8A28998F794E94F31718B2A806C63D8EFD8C1217EA5B6EA",
+   "role": "SCHEMA"
+  },
+  {
+   "path": "DP-SHADOW-EXECUTION-EVIDENCE-02B-SAMPLE.json",
+   "bytes": 1926,
+   "mime": "application/json",
+   "sha256": "77630AB26A78BAD9B73CBCA514E459608BDEFF4A0F2EF7CDBCFD5F664981F987",
+   "role": "SAMPLE"
+  },
+  {
+   "path": "DP-SHADOW-EXECUTION-EVIDENCE-02B-data-dictionary.md",
+   "bytes": 28114,
+   "mime": "text/markdown",
+   "sha256": "EF5ED2140D2B516574FE13155B1E493A71EF8F1CC58C0DF20DCD04E3300C1BAC",
+   "role": "DOC"
+  },
+  {
+   "path": "DP-SHADOW-EXECUTION-EVIDENCE-02B-code-delta.rs",
+   "bytes": 57726,
+   "mime": "text/plain",
+   "sha256": "913F291549E9B06B1C807A5FCE095D91FD4D71DB1965C8CC5A5CC5B974F8AF11",
+   "role": "DELTA"
+  }
+ ],
+ "safety_report": {
+  "path": "DP-SHADOW-GENERATION-SAFETY-01-REPORT.md",
+  "bytes": 26827,
+  "sha256": "2A4FA242322126EE1331085BC623AB10D3CC9B4E30FEC45A1ECBE5AE71250116"
+ },
+ "git": {
+  "head": "af7eaa08c3b99247fe9927ec971bd3ed86daee04",
+  "branch": "main",
+  "ahead": 34,
+  "behind": 0,
+  "committed": false,
+  "pushed": false
+ },
+ "boundaries": [
+  "No SSH, no VPS access, no deploy or restart.",
+  "No dp-live, no credentials, no orders, no Kill Switch change.",
+  "No strategy parameter / stake / live-switch change.",
+  "No DP-RESEARCH-02 preregistration change.",
+  "No repo-wide cargo fmt.",
+  "simulate_buy_usdc_exact and fee/PnL/notional/shares formulas untouched."
+ ]
+}

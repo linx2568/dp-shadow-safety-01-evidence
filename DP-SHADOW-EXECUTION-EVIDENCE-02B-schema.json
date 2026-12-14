@@ -1,0 +1,598 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://deep-prediction.local/schemas/shadow-execution-evidence-v2.json",
+ "title": "Shadow Execution Evidence v2 (02B: generation provenance)",
+ "description": "Per-track execution evidence for one simulated Shadow fill. Additive: written alongside a fill, never read by any decision. VERSION 2 (DP-SHADOW-EXECUTION-EVIDENCE-02B): the record now carries real book-generation provenance instead of a permanent null. `schema_version` is `shadow-execution-evidence-v2`; a v1 record fails this schema's `const`, so an old row can never be read as meeting v2's requirements. PROVENANCE RULE: `book_generation` is the generation that produced the book state the walk used, recorded when the snapshot rebuilt the book - never looked up at execution time. `active_generation_at_sample` is the live counter at the sample instant, kept for contrast only; when it differs from `book_generation` the record is degraded, never relabelled. E2 requires: book_generation non-null, generation_id == book_generation, active_generation_at_sample == book_generation, generation_source == rx_batch, and generation_status == GENERATION_MATCHED. Generation correctness is a PRECONDITION of E2, never a path to E3/E4: it proves internal state attribution, not that the external market was real or that a real FOK would have filled. Numeric ordering constraints are enforced by the writer; JSON Schema cannot express them.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "evidence_level",
+  "evidence_level_label",
+  "time",
+  "book",
+  "walk",
+  "entry_price",
+  "fill_provable",
+  "recomputation",
+  "degradations"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": "shadow-execution-evidence-v2",
+   "description": "v2 = generation provenance captured. A v1 record ('shadow-execution-evidence-v1') fails this const by design."
+  },
+  "evidence_level": {
+   "type": "string",
+   "enum": [
+    "E0",
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "description": "Derived at write time. E0 Unverified; E1 Incomplete; E2 Snapshot-Reproducible; E3/E4 not produced by this stage."
+  },
+  "evidence_level_label": {
+   "type": "string",
+   "enum": [
+    "Unverified",
+    "Incomplete Evidence",
+    "Snapshot-Reproducible",
+    "Externally Corroborated",
+    "Venue-Confirmed"
+   ]
+  },
+  "time": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "eval_ms",
+    "delay_ms",
+    "due_ms",
+    "actual_sample_ms",
+    "window_end_ms",
+    "sampling_overshoot_ms",
+    "clock_epoch_id",
+    "clock_anchor_utc_ms",
+    "clock_domain",
+    "source_ms",
+    "anomaly"
+   ],
+   "description": "Four instants across three clock domains. The writer recomputes actual-due with checked_sub, checks the window bound, requires MonotonicAnchored, and on that domain requires eval_ms >= clock_anchor_utc_ms and actual_sample_ms >= clock_anchor_utc_ms. A null `anomaly` cannot enable E2 over malformed operands.",
+   "properties": {
+    "eval_ms": {
+     "type": "integer",
+     "description": "Signal instant. Must be >= clock_anchor_utc_ms on a monotonic_anchored clock (eval_before_clock_anchor)."
+    },
+    "due_ms": {
+     "type": "integer",
+     "description": "Must equal eval_ms + delay_ms. A mismatch, a due earlier than eval, or an addition overflow is a downgrade, checked by the writer with checked_add."
+    },
+    "actual_sample_ms": {
+     "type": "integer",
+     "description": "The instant the executing branch actually read the book; never copied from due_ms. Must be >= clock_anchor_utc_ms (sample_before_clock_anchor)."
+    },
+    "sampling_overshoot_ms": {
+     "type": "integer",
+     "description": "actual_sample_ms - due_ms. Negative is legal data and is never saturated to 0."
+    },
+    "clock_epoch_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Stable identity of the process clock instance. E2 REQUIRES non-null: without it two timestamps may come from different anchors and cannot be compared."
+    },
+    "clock_anchor_utc_ms": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "The wall-clock anchor the instance extrapolates from. E2 REQUIRES non-null. On a monotonic_anchored clock it is a hard lower bound on every other instant: the clock is anchor + Instant::elapsed and Instant cannot run backwards, so an earlier timestamp cannot have come from this clock."
+    },
+    "clock_domain": {
+     "type": "string",
+     "enum": [
+      "monotonic_anchored",
+      "injected"
+     ]
+    },
+    "source_ms": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "Venue timestamp: a DIFFERENT clock domain. Never subtract it from the fields above."
+    },
+    "anomaly": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      null,
+      "negative_sampling_overshoot",
+      "sample_before_signal",
+      "sample_after_window_end",
+      "clock_epoch_unknown",
+      "clock_anchor_missing",
+      "overshoot_mismatch",
+      "clock_arithmetic_overflow",
+      "injected_clock_domain",
+      "due_before_eval",
+      "due_mismatch",
+      "due_arithmetic_overflow",
+      "eval_before_clock_anchor",
+      "sample_before_clock_anchor",
+      "book_snapshot_before_clock_anchor",
+      "book_snapshot_after_sample",
+      "book_received_before_clock_anchor",
+      "book_received_after_sample",
+      "book_received_missing",
+      "book_time_arithmetic_overflow"
+     ],
+     "description": "Caller-computed summary ONLY. The writer re-evaluates every rule from the raw operands, so a null here cannot enable E2 when the operands disagree. The book_* members describe the `book` block, not a `time` field. This enum covers the time and book-time anomaly tags the writer may place here; generation degradations (`generation_unknown`, `generation_superseded`, `active_generation_missing`, `generation_source_not_supplied`, ...) are written to `degradations` instead, which is intentionally free-form."
+    },
+    "window_end_ms": {
+     "type": "integer",
+     "description": "End of the window this sample belongs to. Stored so the bound can be re-checked from data."
+    },
+    "delay_ms": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Nominal delay of this track. The writer re-derives due_ms from it: due_ms must equal eval_ms.checked_add(delay_ms)."
+    }
+   }
+  },
+  "book": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "book_full",
+    "book_fidelity",
+    "book_source",
+    "book_snapshot_ms",
+    "book_received_ms",
+    "snapshot_sequence",
+    "snapshot_fingerprint",
+    "generation_id",
+    "book_generation",
+    "active_generation_at_sample",
+    "generation_status",
+    "generation_source"
+   ],
+   "properties": {
+    "book_full": {
+     "type": "boolean"
+    },
+    "book_fidelity": {
+     "type": "string",
+     "enum": [
+      "Full",
+      "Degraded",
+      "Blind"
+     ]
+    },
+    "book_source": {
+     "type": "string"
+    },
+    "book_snapshot_ms": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "Receive-domain snapshot anchor. E2 requires non-null and inside [clock_anchor_utc_ms, actual_sample_ms]."
+    },
+    "book_received_ms": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "Receive instant of the latest book event. E2 REQUIRES non-null: without it the book's age at the sample cannot be bounded. Must be inside [clock_anchor_utc_ms, actual_sample_ms]."
+    },
+    "snapshot_sequence": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "Null: this feed carries no venue sequence."
+    },
+    "snapshot_fingerprint": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "generation": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "Legacy v1 key only: the writer serialises provenance as `generation_id` and never emits `generation`. Accepted as a deserialisation alias so a v1 record parses; it is NOT read for grading, and a non-null `generation` alone can never support E2."
+    },
+    "generation_status": {
+     "type": "string",
+     "enum": [
+      "GENERATION_MATCHED",
+      "GENERATION_UNKNOWN",
+      "GENERATION_MISMATCH",
+      "GENERATION_SUPERSEDED",
+      "WAITING_FOR_FRESH_SNAPSHOT",
+      "NOT_CAPTURED_IN_STEP_1"
+     ],
+     "description": "GENERATION_MATCHED is the only value that can support E2. NOT_CAPTURED_IN_STEP_1 is the historical stage-1 value: retained so old records parse, but it grades E1 and can never be read as verified. An unrecognised value is treated as GENERATION_MISMATCH by the writer."
+    },
+    "generation_id": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "The generation this record asserts as the book's provenance. Must equal book_generation for E2. Serialised under this name; a v1 record's `generation` key is accepted as an alias."
+    },
+    "book_generation": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "AUTHORITATIVE provenance: the subscription generation that produced the book state the walk used. Recorded when the snapshot rebuilt the book, never looked up at execution time. Non-null for E2."
+    },
+    "active_generation_at_sample": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "The subscription generation live when the sample was taken. CONTRAST ONLY: never a substitute for book_generation. A difference means the book came from an older connection and the record is degraded. Null fails E2 (degradation `active_generation_missing`): a missing live counter cannot support the provenance gate, matching the writer."
+    },
+    "generation_source": {
+     "type": "string",
+     "enum": [
+      "rx_batch",
+      "not_supplied"
+     ],
+     "description": "rx_batch: the generation travelled with the frame from the socket read. not_supplied: the caller applied events with no identity (replay, test, or a pre-02B path). Only rx_batch can support E2. Defaults to not_supplied when absent, so an old record cannot claim provenance."
+    }
+   },
+   "description": "The book the walk consumed, plus its provenance. book_snapshot_ms and book_received_ms are LOCAL RECEIVE-domain values; book_received_ms is the newest event that changed the book (snapshot OR delta), so the two are not assumed to be ordered."
+  },
+  "walk": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "observed_best_ask",
+    "book_level_count",
+    "levels_examined",
+    "levels",
+    "levels_truncated",
+    "stake_usdc",
+    "walked_capacity_notional_raw",
+    "gross_shares",
+    "worst_price",
+    "remaining_notional",
+    "per_level_consumption",
+    "real_filled_shares",
+    "fill_status"
+   ],
+   "properties": {
+    "observed_best_ask": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "book_level_count": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "How many ask levels the book held."
+    },
+    "levels_examined": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "How many levels the walk examined before stopping."
+    },
+    "levels": {
+     "type": "array",
+     "maxItems": 8,
+     "description": "Ascending by price, capped at MAX_RECORDED_LEVELS.",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "price",
+       "available_shares",
+       "level_capacity_notional_raw",
+       "walked_capacity_notional_raw"
+      ],
+      "properties": {
+       "price": {
+        "type": "string"
+       },
+       "available_shares": {
+        "type": "string"
+       },
+       "level_capacity_notional_raw": {
+        "type": "string",
+        "description": "WHOLE level capacity = available_shares * price, unclamped. Not a consumed amount."
+       },
+       "walked_capacity_notional_raw": {
+        "type": "string",
+        "description": "Must EQUAL level_capacity_notional_raw: the engine accumulates each whole level's raw size*price and has no per-level partial consumption. Enforced numerically with cmp_numeric, never by string or structural Ord."
+       }
+      }
+     }
+    },
+    "levels_truncated": {
+     "type": "boolean",
+     "description": "True when the recording cap was hit; blocks E2."
+    },
+    "stake_usdc": {
+     "type": "string",
+     "description": "Target notional the walk was placing."
+    },
+    "walked_capacity_notional_raw": {
+     "type": "string",
+     "description": "Total capacity walked, unclamped. Must equal the sum over levels."
+    },
+    "gross_shares": {
+     "type": "string",
+     "description": "Must equal stake_usdc / entry_price at 6 dp half-even."
+    },
+    "worst_price": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "remaining_notional": {
+     "type": "string"
+    },
+    "per_level_consumption": {
+     "type": "string",
+     "const": "NOT_MODELED",
+     "description": "The simulator has no per-level partial-consumption model. There is deliberately no consumed_shares field."
+    },
+    "real_filled_shares": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Always null: no order was placed, so no real filled quantity exists."
+    },
+    "fill_status": {
+     "type": "string",
+     "enum": [
+      "filled",
+      "no_match",
+      "unhealthy",
+      "stale"
+     ]
+    }
+   }
+  },
+  "entry_price": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "The price the simulator chose from the level walk. Not a venue fill price."
+  },
+  "fill_provable": {
+   "type": "boolean",
+   "description": "CLASSIFICATION ONLY. Never gates a signal, a fill, an entry price, a direction or a PnL."
+  },
+  "recomputation": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "entry_price",
+    "gross_shares",
+    "walked_capacity_notional",
+    "model_notional",
+    "model_notional_source",
+    "levels_valid",
+    "real_filled_shares"
+   ],
+   "description": "Per-quantity statement of what an offline reviewer can re-derive. Kept separate because the quantities have genuinely different standing.",
+   "properties": {
+    "entry_price": {
+     "type": "boolean"
+    },
+    "gross_shares": {
+     "type": "boolean"
+    },
+    "walked_capacity_notional": {
+     "type": "boolean"
+    },
+    "model_notional": {
+     "type": "boolean",
+     "description": "Compared against the simulator's actual notional output, not merely re-derived."
+    },
+    "real_filled_shares": {
+     "type": "string",
+     "const": "NOT_AVAILABLE",
+     "description": "No real fill exists to report."
+    },
+    "model_notional_source": {
+     "type": "string",
+     "enum": [
+      "compared_against_simulator_output",
+      "NOT_AVAILABLE"
+     ],
+     "description": "NOT_AVAILABLE means no output was supplied, so model_notional claims nothing."
+    },
+    "levels_valid": {
+     "type": "boolean",
+     "description": "Every level passed numeric validation: positive price and shares, capacity == shares*price, ascending prices, aggregate match."
+    }
+   }
+  },
+  "degradations": {
+   "type": "array",
+   "description": "Every reason the record fell short of E2. Includes clock_epoch_missing and clock_anchor_missing, which are evaluated by the writer itself.",
+   "items": {
+    "type": "string"
+   }
+  }
+ },
+ "if": {
+  "properties": {
+   "evidence_level": {
+    "const": "E2"
+   }
+  },
+  "required": [
+   "evidence_level"
+  ]
+ },
+ "then": {
+  "description": "E2 conditions expressible structurally. The writer enforces all of them at build time.",
+  "properties": {
+   "time": {
+    "properties": {
+     "clock_epoch_id": {
+      "type": "string"
+     },
+     "clock_anchor_utc_ms": {
+      "type": "integer"
+     },
+     "clock_domain": {
+      "const": "monotonic_anchored"
+     },
+     "anomaly": {
+      "type": "null"
+     }
+    },
+    "required": [
+     "delay_ms",
+     "due_ms",
+     "clock_epoch_id",
+     "clock_anchor_utc_ms",
+     "clock_domain",
+     "anomaly"
+    ]
+   },
+   "book": {
+    "properties": {
+     "book_snapshot_ms": {
+      "type": "integer"
+     },
+     "book_full": {
+      "const": true
+     },
+     "book_fidelity": {
+      "const": "Full"
+     },
+     "generation": {
+      "type": "null"
+     },
+     "book_received_ms": {
+      "type": "integer"
+     },
+     "generation_id": {
+      "type": "integer"
+     },
+     "book_generation": {
+      "type": "integer"
+     },
+     "active_generation_at_sample": {
+      "type": "integer"
+     },
+     "generation_status": {
+      "const": "GENERATION_MATCHED"
+     },
+     "generation_source": {
+      "const": "rx_batch"
+     }
+    },
+    "required": [
+     "book_snapshot_ms",
+     "book_received_ms",
+     "book_full",
+     "book_fidelity",
+     "generation_id",
+     "book_generation",
+     "active_generation_at_sample",
+     "generation_status",
+     "generation_source"
+    ],
+    "description": "E2 book conditions: full book, verified receive instant, and a generation that is known, self-consistent (generation_id == book_generation) and still live at the sample (active_generation_at_sample == book_generation). The equality checks are numeric and therefore writer-enforced; the schema pins the structural half."
+   },
+   "walk": {
+    "properties": {
+     "levels_truncated": {
+      "const": false
+     },
+     "per_level_consumption": {
+      "const": "NOT_MODELED"
+     },
+     "real_filled_shares": {
+      "type": "null"
+     },
+     "fill_status": {
+      "const": "filled"
+     }
+    },
+    "required": [
+     "levels_truncated",
+     "per_level_consumption",
+     "real_filled_shares",
+     "fill_status"
+    ]
+   },
+   "recomputation": {
+    "properties": {
+     "entry_price": {
+      "const": true
+     },
+     "gross_shares": {
+      "const": true
+     },
+     "walked_capacity_notional": {
+      "const": true
+     },
+     "model_notional": {
+      "const": true
+     },
+     "model_notional_source": {
+      "const": "compared_against_simulator_output"
+     },
+     "levels_valid": {
+      "const": true
+     },
+     "real_filled_shares": {
+      "const": "NOT_AVAILABLE"
+     }
+    },
+    "required": [
+     "entry_price",
+     "gross_shares",
+     "walked_capacity_notional",
+     "model_notional",
+     "model_notional_source",
+     "levels_valid",
+     "real_filled_shares"
+    ]
+   },
+   "entry_price": {
+    "type": "string"
+   },
+   "fill_provable": {
+    "const": true
+   },
+   "degradations": {
+    "type": "array",
+    "maxItems": 0,
+    "description": "E2 means NO downgrade reason applies. Any entry here contradicts the level (including the clock-anchor and book-time bounds)."
+   }
+  },
+  "required": [
+   "time",
+   "book",
+   "walk",
+   "recomputation",
+   "entry_price",
+   "fill_provable",
+   "degradations"
+  ]
+ }
+}
